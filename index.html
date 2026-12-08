@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Hotel Name - Learn the Jobs That Run a Hotel</title>
+
+  <!-- Fonts (optional). Delete these three lines to use the backup fonts in style.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!--
+  HOME PAGE STARTER
+  =================
+  Where this file goes: the TOP of the repo, next to style.css and next to
+  the game folders. GitHub Pages opens index.html first, so this is the
+  page people see at your site's address.
+
+  What to change:
+    1. Your hotel's name and tagline (in the header).
+    2. One card per game. Each card is marked START CARD / END CARD.
+       To add a game, copy a whole card and change the text and the link.
+    3. Your team's names (in the footer).
+    4. Colors and fonts live at the top of style.css.
+
+  Links: each Play button points at a game file inside its folder.
+  Folder and file names must match EXACTLY (capital letters count).
+  If you rename a folder or file, update its Play link to match.
+-->
+
+<body class="site-home">
+
+  <!-- ===== HEADER ===== -->
+  <header class="home-header">
+    <p class="home-eyebrow">MGIS 130 Teach-a-Skill</p>
+    <h1 class="home-title">Your Hotel Name</h1>
+    <p class="home-tagline">
+      Learn the jobs that keep a hotel running. Pick a department, work a shift,
+      and come back to the lobby when you're done.
+    </p>
+  </header>
+
+  <main class="home-main">
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-it-works" aria-label="How it works">
+      <div class="step">
+        <span class="step-number">1</span>
+        <p>Pick a department below.</p>
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        <p>Play the game and learn the job.</p>
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        <p>Use the Lobby button to come back and try another.</p>
+      </div>
+    </section>
+
+    <!-- ===== GAME CARDS ===== -->
+    <h2 class="section-title">Choose your department</h2>
+
+    <section class="game-grid">
+
+      <!-- START CARD: Front Desk -->
+      <article class="game-card">
+        <div class="game-icon" aria-hidden="true">&#x1F6CE;&#xFE0F;</div>
+        <p class="game-department">Front Desk</p>
+        <h3 class="game-title">Grand Lounge Reception</h3>
+        <p class="game-skill">
+          <strong>Skill you'll learn:</strong>
+          Greeting guests, checking them in, and matching each party to the right room.
+        </p>
+        <p class="game-meta">About 5 minutes</p>
+        <a class="play-button" href="Receptionist/index.html">Play</a>
+      </article>
+      <!-- END CARD -->
+
+      <!-- START CARD: Housekeeping -->
+      <article class="game-card">
+        <div class="game-icon" aria-hidden="true">&#x1F6CF;&#xFE0F;</div>
+        <p class="game-department">Housekeeping</p>
+        <h3 class="game-title">Suite Rush!</h3>
+        <p class="game-skill">
+          <strong>Skill you'll learn:</strong>
+          Turning over a suite fast and right, so the front desk can sell it again.
+        </p>
+        <p class="game-meta">About 5 minutes</p>
+        <a class="play-button" href="Housekeeping/index.html">Play</a>
+      </article>
+      <!-- END CARD -->
+
+      <!-- START CARD: Kitchen -->
+      <article class="game-card">
+        <div class="game-icon" aria-hidden="true">&#x1F373;</div>
+        <p class="game-department">Kitchen</p>
+        <h3 class="game-title">Kitchen Safety &amp; Culinary Simulator</h3>
+        <p class="game-skill">
+          <strong>Skill you'll learn:</strong>
+          Working order tickets while keeping food safe at every station.
+        </p>
+        <p class="game-meta">About 5 minutes</p>
+        <a class="play-button" href="Kitchen/kitchen.html">Play</a>
+      </article>
+      <!-- END CARD -->
+
+    </section>
+
+    <!-- ===== ABOUT (optional) ===== -->
+    <section class="about">
+      <h2 class="section-title">Why we built this</h2>
+      <p>
+        Replace this with two or three sentences about your team's skill: who it's for,
+        what they should be able to do after playing, and why games are a good way to learn it.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="home-footer">
+    <p>Built by: First Last, First Last, First Last, First Last</p>
+    <p>MGIS 130, Fall 2026, Saunders College of Business, RIT</p>
+  </footer>
+
+</body>
+</html>
