@@ -165,7 +165,7 @@
 
     @keyframes floatBob {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+      50% { transform: translateY(-6px); }
     }
 
     .pin-bob-1 { animation: floatBob 3.2s ease-in-out infinite; }
@@ -675,51 +675,59 @@
         </g>
       </g>
 
-      <!-- 8. FLOATING INTERACTIVE DEPARTMENT LOCATION PINS -->
+      <!-- 8. FLOATING INTERACTIVE DEPARTMENT LOCATION PINS (Outer group anchors position, inner group animates) -->
       <g class="resort-hotspot" onmouseenter="window.sfx && sfx.playHover()" onclick="openDepartment('reception')" role="button" tabindex="0">
-        <g class="pin-bob-1" transform="translate(115, 292)">
-          <circle cx="0" cy="48" r="10" fill="#fbbf24" class="beacon-ring" />
-          <circle cx="0" cy="48" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
-          <g class="hotspot-badge" filter="url(#badgeShadow)">
-            <rect x="-82" y="-14" width="164" height="44" rx="22" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5" />
-            <text x="-52" y="14" font-size="20" text-anchor="middle">🛎️</text>
-            <text x="12" y="13" fill="#fef3c7" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" text-anchor="middle">RECEPTION</text>
+        <g transform="translate(115, 292)">
+          <g class="pin-bob-1">
+            <circle cx="0" cy="48" r="10" fill="#fbbf24" class="beacon-ring" />
+            <circle cx="0" cy="48" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+            <g class="hotspot-badge" filter="url(#badgeShadow)">
+              <rect x="-82" y="-14" width="164" height="44" rx="22" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5" />
+              <text x="-52" y="14" font-size="20" text-anchor="middle">🛎️</text>
+              <text x="12" y="13" fill="#fef3c7" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" text-anchor="middle">RECEPTION</text>
+            </g>
           </g>
         </g>
       </g>
 
       <g class="resort-hotspot" onmouseenter="window.sfx && sfx.playHover()" onclick="openDepartment('kitchen')" role="button" tabindex="0">
-        <g class="pin-bob-2" transform="translate(478, 326)">
-          <circle cx="0" cy="44" r="10" fill="#fb923c" class="beacon-ring" />
-          <circle cx="0" cy="44" r="6" fill="#f97316" stroke="#ffffff" stroke-width="2" />
-          <g class="hotspot-badge" filter="url(#badgeShadow)">
-            <rect x="-76" y="-14" width="152" height="44" rx="22" fill="#0f172a" stroke="#fb923c" stroke-width="2.5" />
-            <text x="-46" y="14" font-size="20" text-anchor="middle">🍹</text>
-            <text x="14" y="13" fill="#ffedd5" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" text-anchor="middle">KITCHEN</text>
+        <g transform="translate(478, 326)">
+          <g class="pin-bob-2">
+            <circle cx="0" cy="44" r="10" fill="#fb923c" class="beacon-ring" />
+            <circle cx="0" cy="44" r="6" fill="#f97316" stroke="#ffffff" stroke-width="2" />
+            <g class="hotspot-badge" filter="url(#badgeShadow)">
+              <rect x="-76" y="-14" width="152" height="44" rx="22" fill="#0f172a" stroke="#fb923c" stroke-width="2.5" />
+              <text x="-46" y="14" font-size="20" text-anchor="middle">🍹</text>
+              <text x="14" y="13" fill="#ffedd5" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" text-anchor="middle">KITCHEN</text>
+            </g>
           </g>
         </g>
       </g>
 
       <g class="resort-hotspot" onmouseenter="window.sfx && sfx.playHover()" onclick="openDepartment('bedroom')" role="button" tabindex="0">
-        <g class="pin-bob-3" transform="translate(1210, 256)">
-          <circle cx="0" cy="48" r="10" fill="#a5b4fc" class="beacon-ring" />
-          <circle cx="0" cy="48" r="6" fill="#6366f1" stroke="#ffffff" stroke-width="2" />
-          <g class="hotspot-badge" filter="url(#badgeShadow)">
-            <rect x="-94" y="-14" width="188" height="44" rx="22" fill="#0f172a" stroke="#a5b4fc" stroke-width="2.5" />
-            <text x="-64" y="14" font-size="20" text-anchor="middle">🛏️</text>
-            <text x="12" y="13" fill="#e0e7ff" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" text-anchor="middle">HOUSEKEEPING</text>
+        <g transform="translate(1210, 256)">
+          <g class="pin-bob-3">
+            <circle cx="0" cy="48" r="10" fill="#a5b4fc" class="beacon-ring" />
+            <circle cx="0" cy="48" r="6" fill="#6366f1" stroke="#ffffff" stroke-width="2" />
+            <g class="hotspot-badge" filter="url(#badgeShadow)">
+              <rect x="-94" y="-14" width="188" height="44" rx="22" fill="#0f172a" stroke="#a5b4fc" stroke-width="2.5" />
+              <text x="-64" y="14" font-size="20" text-anchor="middle">🛏️</text>
+              <text x="12" y="13" fill="#e0e7ff" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" text-anchor="middle">HOUSEKEEPING</text>
+            </g>
           </g>
         </g>
       </g>
 
       <g class="resort-hotspot" onmouseenter="window.sfx && sfx.playHover()" onclick="openDepartment('pool')" role="button" tabindex="0">
-        <g class="pin-bob-4" transform="translate(650, 566)">
-          <circle cx="0" cy="48" r="11" fill="#22d3ee" class="beacon-ring" />
-          <circle cx="0" cy="48" r="6.5" fill="#06b6d4" stroke="#ffffff" stroke-width="2" />
-          <g class="hotspot-badge" filter="url(#badgeShadow)">
-            <rect x="-78" y="-14" width="156" height="44" rx="22" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5" />
-            <text x="-46" y="14" font-size="20" text-anchor="middle">🏊</text>
-            <text x="14" y="13" fill="#cffafe" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" text-anchor="middle">POOL CARE</text>
+        <g transform="translate(650, 566)">
+          <g class="pin-bob-4">
+            <circle cx="0" cy="48" r="11" fill="#22d3ee" class="beacon-ring" />
+            <circle cx="0" cy="48" r="6.5" fill="#06b6d4" stroke="#ffffff" stroke-width="2" />
+            <g class="hotspot-badge" filter="url(#badgeShadow)">
+              <rect x="-78" y="-14" width="156" height="44" rx="22" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5" />
+              <text x="-46" y="14" font-size="20" text-anchor="middle">🏊</text>
+              <text x="14" y="13" fill="#cffafe" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" text-anchor="middle">POOL CARE</text>
+            </g>
           </g>
         </g>
       </g>
