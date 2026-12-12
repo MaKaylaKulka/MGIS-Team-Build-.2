@@ -42,7 +42,6 @@
       display: block;
     }
 
-    /* Modal styling guaranteed to stay hidden until a building is clicked */
     #game-modal {
       position: fixed;
       inset: 0;
@@ -93,6 +92,7 @@
       height: 100%;
       border: 0;
       display: block;
+      background: #0f172a;
     }
 
     .top-hud {
@@ -752,7 +752,6 @@
         <iframe
           id="game-frame"
           title="Resort Mini-Game"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
           allow="autoplay; fullscreen">
         </iframe>
       </div>
@@ -760,7 +759,6 @@
   </div>
 
   <script>
-    // Resolves the exact repository root URL even if the live link is missing a trailing slash
     function getRepoBaseUrl() {
       const url = new URL(window.location.href);
       let path = url.pathname;
@@ -855,11 +853,16 @@
       document.getElementById("modal-title").textContent = dept.title;
       document.getElementById("modal-subtitle").textContent = dept.file;
 
+      const modal = document.getElementById("game-modal");
       const frame = document.getElementById("game-frame");
-      frame.removeAttribute("srcdoc");
-      frame.src = fullGameUrl;
 
-      document.getElementById("game-modal").classList.add("open");
+      modal.classList.add("open");
+      frame.onload = () => {
+        try {
+          frame.contentWindow.dispatchEvent(new Event("resize"));
+        } catch (e) {}
+      };
+      frame.src = fullGameUrl;
     }
 
     function reloadGame() {
@@ -869,8 +872,7 @@
 
       sfx.playClick();
       const frame = document.getElementById("game-frame");
-      frame.removeAttribute("srcdoc");
-      frame.src = getRepoBaseUrl() + dept.file;
+      frame.src = getRepoBaseUrl() + dept.file + "?t=" + Date.now();
     }
 
     function closeDepartment() {
