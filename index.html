@@ -42,7 +42,7 @@
       display: block;
     }
 
-    /* Native CSS for the Modal so it is guaranteed hidden until clicked */
+    /* Modal styling guaranteed to stay hidden until a building is clicked */
     #game-modal {
       position: fixed;
       inset: 0;
@@ -752,6 +752,7 @@
         <iframe
           id="game-frame"
           title="Resort Mini-Game"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
           allow="autoplay; fullscreen">
         </iframe>
       </div>
@@ -759,30 +760,43 @@
   </div>
 
   <script>
+    // Resolves the exact repository root URL even if the live link is missing a trailing slash
+    function getRepoBaseUrl() {
+      const url = new URL(window.location.href);
+      let path = url.pathname;
+
+      if (path.endsWith("/index.html")) {
+        path = path.slice(0, -"index.html".length);
+      } else if (!path.endsWith("/")) {
+        path += "/";
+      }
+      return url.origin + path;
+    }
+
     const DEPARTMENTS = {
       reception: {
         title: "Reception Lobby",
         subtitle: "Front Desk & Guest Check-In",
         icon: "🛎️",
-        file: "./Receptionist/index.html"
+        file: "Receptionist/index.html"
       },
       kitchen: {
         title: "Beach Kitchen Pavilion",
         subtitle: "Resort Dining & Culinary Service",
         icon: "🍹",
-        file: "./Kitchen/kitchen.html"
+        file: "Kitchen/kitchen.html"
       },
       bedroom: {
         title: "Guest Suites & Housekeeping",
         subtitle: "Luxury Room Turn-Down & Styling",
         icon: "🛏️",
-        file: "./Housekeeping/index.html"
+        file: "Housekeeping/index.html"
       },
       pool: {
         title: "Pool Care Pro",
         subtitle: "Lagoon Maintenance & Lifeguard Duty",
         icon: "🏊",
-        file: "./Pool/pool.html"
+        file: "Pool/pool.html"
       }
     };
 
@@ -835,13 +849,15 @@
       currentDepartmentKey = key;
       sfx.playClick();
 
+      const fullGameUrl = getRepoBaseUrl() + dept.file;
+
       document.getElementById("modal-icon").textContent = dept.icon;
       document.getElementById("modal-title").textContent = dept.title;
-      document.getElementById("modal-subtitle").textContent = dept.subtitle;
+      document.getElementById("modal-subtitle").textContent = dept.file;
 
       const frame = document.getElementById("game-frame");
       frame.removeAttribute("srcdoc");
-      frame.src = dept.file;
+      frame.src = fullGameUrl;
 
       document.getElementById("game-modal").classList.add("open");
     }
@@ -854,7 +870,7 @@
       sfx.playClick();
       const frame = document.getElementById("game-frame");
       frame.removeAttribute("srcdoc");
-      frame.src = dept.file;
+      frame.src = getRepoBaseUrl() + dept.file;
     }
 
     function closeDepartment() {
