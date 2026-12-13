@@ -6,7 +6,7 @@
   <title>Kitchen Safety &amp; Culinary Simulator</title>
   <style>
     /* ==========================================================================
-       Kitchen Safety & Culinary Simulator - Full-Viewport Illustrated UI
+       Kitchen Safety & Culinary Simulator - Full-Viewport Zero-Scroll UI
        ========================================================================== */
     :root {
       --bg-warm: #e6d5b8;
@@ -30,280 +30,35 @@
       -webkit-user-select: none;
     }
 
+    html,
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at center, #3b3127 0%, #231d17 100%);
-      color: var(--text-main);
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #231d17;
+      color: var(--text-main);
     }
 
     #game-shell {
-      width: 100%;
-      max-width: 1360px;
-      height: 100%;
-      max-height: 920px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    /* --- SLEEK GAME-STYLE TOP HUD --- */
-    #top-hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-      background: #e5d2b5;
-      border: 3px solid #7c5c38;
-      border-radius: 16px;
-      padding: 6px 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    .ticket-strip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .active-ticket-card {
-      position: relative;
-      background: #fffcf5;
-      border: 2px solid #8c6d46;
-      border-radius: 10px;
-      width: 164px;
-      flex-shrink: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
       overflow: hidden;
-      box-shadow: 0 4px 8px rgba(45, 36, 28, 0.16);
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    .active-ticket-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .ticket-color-cap {
-      height: 10px;
-      background: #dc2626;
-      border-bottom: 1.5px solid #8c6d46;
-    }
-
-    .ticket-card-body {
-      padding: 4px 8px 6px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 1px;
-    }
-
-    .ticket-mini-badge {
-      font-size: 0.62rem;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      color: #78350f;
-    }
-
-    .ticket-dish-visual {
-      font-size: 1.35rem;
-      line-height: 1.15;
-    }
-
-    #recipe-title {
-      font-size: 0.78rem;
-      font-weight: 900;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 146px;
-    }
-
-    .ticket-page-curl {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 12px;
-      height: 12px;
-      background: linear-gradient(135deg, #e5d2b5 50%, #c8b08e 50%);
-      border-top-left-radius: 4px;
-    }
-
-    .compact-checklist {
-      flex: 1;
-      background: rgba(255, 252, 245, 0.92);
-      border: 2px solid #b59770;
-      border-radius: 12px;
-      padding: 5px 12px;
-      min-width: 0;
-    }
-
-    .step-list {
-      list-style: none;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .step-item {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .step-item.active {
-      color: var(--text-main);
-      font-weight: 700;
-    }
-
-    .step-item.swap-alert {
-      color: #92400e;
-      background: #fef3c7;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-weight: 800;
-    }
-
-    .recipe-book-btn {
-      position: relative;
-      width: 54px;
-      height: 54px;
-      flex-shrink: 0;
-      background: #fffcf5;
-      border: 2.5px solid #7c5c38;
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
-      transition: transform 0.12s ease;
-    }
-
-    .recipe-book-btn:hover {
-      transform: scale(1.05);
-    }
-
-    .book-rings {
-      position: absolute;
-      top: -5px;
-      display: flex;
-      gap: 5px;
-    }
-
-    .book-rings span {
-      width: 4px;
-      height: 9px;
-      background: #5c4023;
-      border-radius: 2px;
-    }
-
-    .book-emoji {
-      font-size: 1.55rem;
-      line-height: 1;
-    }
-
-    .hud-gauges {
-      display: flex;
       align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .gauge-pill {
-      display: flex;
-      align-items: center;
-      background: #fffcf5;
-      border: 2.5px solid #7c5c38;
-      border-radius: 999px;
-      padding: 3px 8px 3px 4px;
-      gap: 6px;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
-    }
-
-    .gauge-icon-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      border: 2px solid #7c5c38;
-    }
-
-    .timer-icon {
-      background: #e0f2fe;
-    }
-
-    .star-icon {
-      background: #fef08a;
-    }
-
-    .gauge-bar-wrap {
-      position: relative;
-      width: 84px;
-      height: 20px;
-      background: #e2d5c1;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1.5px solid #9c7c54;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gauge-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      transition: width 0.25s ease, background-color 0.25s ease;
-    }
-
-    .gauge-fill.green {
-      background: #65a30d;
-    }
-
-    .gauge-fill.blue {
-      background: #2563eb;
-    }
-
-    .gauge-overlay-text {
-      position: relative;
-      z-index: 2;
-      font-size: 0.78rem;
-      font-weight: 900;
-      color: #1e293b;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .gauge-overlay-text.overtime {
-      color: #dc2626;
+      padding: 6px;
     }
 
     /* --- FULL-SIZE VIEWPORT & CANVAS --- */
     #viewport-container {
       position: relative;
-      flex: 1;
       width: 100%;
-      min-height: 0;
+      height: 100%;
+      max-width: 1440px;
       background: #f3e8d2;
-      border-radius: 18px;
+      border-radius: 16px;
       border: 4px solid #7c5c38;
       overflow: hidden;
       box-shadow: var(--shadow-soft);
@@ -321,11 +76,92 @@
       touch-action: none;
     }
 
+    /* --- UPPER-RIGHT FLOATING HUD (MINI GAUGES + SOUND + ORDER TICKET BUTTON) --- */
+    .top-right-hud {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .mini-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 252, 245, 0.94);
+      border: 2px solid #7c5c38;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--text-main);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-stat-pill.overtime {
+      border-color: #dc2626;
+      color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .sound-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 252, 245, 0.94);
+      border: 2px solid #7c5c38;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .sound-toggle-btn:hover {
+      background: #fef3c7;
+      transform: translateY(-1px);
+    }
+
+    .sound-toggle-btn.muted {
+      opacity: 0.7;
+      background: #f1f5f9;
+    }
+
+    .ticket-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fffbeb;
+      border: 2.5px solid #b45309;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #78350f;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .ticket-toggle-btn:hover {
+      background: #fef3c7;
+      transform: translateY(-1px);
+    }
+
+    .ticket-toggle-btn:active {
+      transform: translateY(0);
+    }
+
     /* --- FLOATING BOTTOM DOCK & CONTROLS --- */
     .floating-dock {
       position: absolute;
-      bottom: 12px;
-      left: 14px;
+      bottom: 10px;
+      left: 12px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -339,9 +175,9 @@
       gap: 6px;
       background: rgba(255, 252, 245, 0.94);
       border: 2px solid #7c5c38;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
     }
 
@@ -377,19 +213,19 @@
     }
 
     .slot-icon {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       line-height: 1;
     }
 
     .slot-name {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
     }
 
     .floating-controls {
       position: absolute;
-      bottom: 12px;
-      right: 14px;
+      bottom: 10px;
+      right: 12px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -409,12 +245,12 @@
     }
 
     .pad-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border: 2px solid #7c5c38;
       border-radius: 8px;
       background: rgba(255, 252, 245, 0.92);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--text-main);
       cursor: pointer;
@@ -426,14 +262,14 @@
     }
 
     .action-btn {
-      height: 46px;
-      padding: 0 16px;
+      height: 44px;
+      padding: 0 15px;
       border: 2px solid #1e3a8a;
       border-radius: 12px;
       background: var(--accent-blue);
       color: #ffffff;
       font-weight: 900;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
     }
@@ -451,46 +287,65 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 12px;
       z-index: 20;
     }
 
     .picker-panel {
+      position: relative;
       background: #fffbeb;
       border: 3px solid #d97706;
       border-radius: 18px;
-      padding: 20px;
+      padding: 16px;
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       max-height: 100%;
-      overflow-y: auto;
+      overflow: hidden;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .picker-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .picker-close-btn:hover {
+      background: #dc2626;
     }
 
     .picker-header {
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .picker-kicker {
       display: inline-block;
       background: #d97706;
       color: #ffffff;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 900;
-      padding: 4px 12px;
+      padding: 3px 11px;
       border-radius: 999px;
       letter-spacing: 0.06em;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .picker-header h2 {
-      font-size: 1.45rem;
+      font-size: 1.3rem;
       color: #78350f;
     }
 
     .picker-header p {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       color: #92400e;
     }
 
@@ -504,12 +359,12 @@
       border: 2px dashed #cbd5e1;
       border-top: 8px solid var(--accent-blue);
       border-radius: 12px;
-      padding: 16px;
+      padding: 12px 14px;
       width: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     }
 
@@ -522,7 +377,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: var(--text-muted);
     }
@@ -543,35 +398,35 @@
     }
 
     .ticket-title {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 900;
       color: var(--text-main);
       text-align: center;
     }
 
     .ticket-desc {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      line-height: 1.35;
+      line-height: 1.3;
       text-align: center;
     }
 
     .customer-note-box {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: #78350f;
       background: #fef3c7;
       border: 1.5px solid #f59e0b;
-      padding: 8px 10px;
+      padding: 6px 8px;
       border-radius: 8px;
-      line-height: 1.35;
+      line-height: 1.3;
       text-align: center;
     }
 
     .ticket-icons {
-      font-size: 1.9rem;
+      font-size: 1.65rem;
       background: #f8fafc;
-      padding: 10px;
+      padding: 7px;
       border-radius: 10px;
       text-align: center;
       letter-spacing: 6px;
@@ -579,21 +434,38 @@
     }
 
     .ticket-ing-list {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: #334155;
       text-align: center;
     }
 
+    .ticket-checklist-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.75rem;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .ticket-checklist-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     .start-ticket-btn {
       width: 100%;
-      padding: 12px;
+      padding: 10px;
       border: none;
       border-radius: 10px;
       background: var(--accent-green);
       color: #ffffff;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 0.95rem;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
       transition: transform 0.1s ease, background 0.15s ease;
@@ -604,13 +476,20 @@
       transform: translateY(-1px);
     }
 
+    .start-ticket-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
     /* --- STATION MODAL SHELL --- */
     .station-modal {
       background: #fdf8f0;
       border: 3px solid #5c4023;
       border-radius: 18px;
       width: 100%;
-      max-width: 860px;
+      max-width: 880px;
       max-height: 100%;
       display: flex;
       flex-direction: column;
@@ -621,30 +500,31 @@
     .station-modal-header {
       background: #3b2d22;
       color: #ffffff;
-      padding: 10px 16px;
+      padding: 8px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .station-modal-header h2 {
-      font-size: 1.1rem;
+      font-size: 1.02rem;
     }
 
     .close-modal-btn {
       background: #ef4444;
       color: #ffffff;
       border: none;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
 
     .station-modal-body {
-      padding: 12px 14px;
-      overflow-y: auto;
+      padding: 10px 12px;
+      overflow: hidden;
       text-align: center;
     }
 
@@ -654,31 +534,31 @@
       color: #f8fafc;
       border: 2px solid #f59e0b;
       border-radius: 10px;
-      padding: 7px 12px;
-      margin-bottom: 10px;
+      padding: 5px 10px;
+      margin-bottom: 8px;
       text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .reminder-title {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       letter-spacing: 0.02em;
       color: #fde68a;
     }
 
     .reminder-hint {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: #e2e8f0;
     }
 
     .reminder-swap {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: #fef3c7;
       background: #b45309;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 6px;
       display: inline-block;
       margin: 0 auto;
@@ -687,7 +567,7 @@
     .illustrated-kitchen-scene {
       display: grid;
       grid-template-columns: 1.05fr 1fr;
-      gap: 10px;
+      gap: 8px;
       align-items: stretch;
     }
 
@@ -703,7 +583,7 @@
 
     .pantry-door-left,
     .pantry-door-right {
-      width: 14px;
+      width: 12px;
       background: linear-gradient(90deg, #8c4a1c, #6f3b16);
       border-right: 2px solid #3b1d08;
       flex-shrink: 0;
@@ -717,17 +597,17 @@
     .pantry-interior {
       flex: 1;
       background: linear-gradient(180deg, #5c2e0e 0%, #472209 100%);
-      padding: 7px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .unit-banner {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 900;
       letter-spacing: 0.06em;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 5px;
     }
 
@@ -746,7 +626,7 @@
     .pantry-crates-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+      gap: 5px;
       flex: 1;
     }
 
@@ -763,43 +643,43 @@
     .fridge-interior {
       flex: 1.45;
       background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
-      padding: 7px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       border-right: 3px solid #475569;
     }
 
     .fridge-shelves-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+      gap: 5px;
       flex: 1;
     }
 
     .fridge-open-door {
       flex: 0.85;
       background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%);
-      padding: 7px 6px;
+      padding: 6px 5px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .door-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 900;
       letter-spacing: 0.05em;
       background: #475569;
       color: #ffffff;
-      padding: 3px 4px;
+      padding: 2px 4px;
       border-radius: 5px;
     }
 
     .fridge-door-shelves {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex: 1;
     }
 
@@ -809,7 +689,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 4px 4px 5px;
+      padding: 3px 3px 4px;
       border-radius: 7px;
       cursor: pointer;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
@@ -847,8 +727,8 @@
     }
 
     .art-wrap {
-      width: 54px;
-      height: 38px;
+      width: 46px;
+      height: 30px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -862,10 +742,10 @@
     }
 
     .slot-caption {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 800;
       line-height: 1.1;
-      padding: 2px 5px;
+      padding: 1px 5px;
       border-radius: 4px;
       margin-top: 2px;
     }
@@ -882,14 +762,14 @@
 
     .stock-check {
       position: absolute;
-      top: 3px;
-      right: 4px;
+      top: 2px;
+      right: 3px;
       background: var(--accent-green);
       color: #ffffff;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 900;
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -902,7 +782,7 @@
       border: 3px solid #4a2508;
       border-top: 5px solid #d49a6a;
       border-radius: 6px 6px 12px 12px;
-      padding: 10px 12px;
+      padding: 8px 10px;
       margin-top: -2px;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
     }
@@ -917,7 +797,7 @@
       );
       border: 3px solid #5c3a21;
       border-radius: 12px;
-      padding: 8px 10px;
+      padding: 6px 8px;
       color: #2b1405;
     }
 
@@ -925,12 +805,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
-      margin-bottom: 7px;
+      font-size: 0.78rem;
+      margin-bottom: 5px;
       flex-wrap: wrap;
       gap: 6px;
       background: rgba(255, 251, 235, 0.9);
-      padding: 4px 10px;
+      padding: 3px 8px;
       border-radius: 8px;
       border: 1px solid #7f5539;
     }
@@ -938,19 +818,19 @@
     .basket-tip {
       font-weight: 700;
       color: #78350f;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
 
     .basket-slots-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
 
     .woven-slot {
       border-radius: 10px;
-      padding: 6px 8px;
-      min-height: 58px;
+      padding: 5px 6px;
+      min-height: 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -962,7 +842,7 @@
       background: rgba(59, 29, 8, 0.22);
       border: 2px dashed #5c3a21;
       color: #3b1d08;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 800;
     }
 
@@ -971,34 +851,34 @@
       border: 2px solid #16a34a;
       color: var(--text-main);
       font-weight: 800;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
     }
 
     .basket-art-wrap {
-      width: 48px;
-      height: 32px;
+      width: 42px;
+      height: 26px;
     }
 
     .mg-subtitle {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .shelf-title {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: var(--text-main);
     }
 
     .mg-action-btn {
-      padding: 10px 14px;
+      padding: 9px 13px;
       border: none;
       border-radius: 10px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       cursor: pointer;
     }
 
@@ -1012,13 +892,23 @@
       color: #ffffff;
     }
 
+    .mg-action-btn.danger {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .mg-action-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     /* --- SINK STYLES --- */
     .sink-guide-banner {
-      padding: 8px 12px;
+      padding: 7px 10px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       border: 2px solid transparent;
     }
 
@@ -1044,7 +934,7 @@
       background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
       border: 3px solid #334155;
       border-radius: 14px;
-      padding: 10px;
+      padding: 8px;
       box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
     }
 
@@ -1055,8 +945,8 @@
       background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
       border: 2px solid #475569;
       border-radius: 10px;
-      padding: 8px 12px;
-      margin-bottom: 8px;
+      padding: 6px 10px;
+      margin-bottom: 7px;
       gap: 8px;
     }
 
@@ -1087,12 +977,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .faucet-spout {
       width: 24px;
-      height: 16px;
+      height: 14px;
       background: linear-gradient(90deg, #cbd5e1, #f8fafc, #94a3b8);
       border: 2px solid #475569;
       border-radius: 10px 10px 3px 3px;
@@ -1102,10 +992,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 2px solid #334155;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -1122,9 +1012,9 @@
     }
 
     .water-meter-pill {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       background: #f1f5f9;
       color: #475569;
@@ -1139,7 +1029,7 @@
 
     .sink-basin-arena {
       position: relative;
-      height: 195px;
+      height: 175px;
       background: radial-gradient(circle at 50% 45%, #f1f5f9 0%, #cbd5e1 75%, #94a3b8 100%);
       border: 4px solid #475569;
       border-radius: 14px;
@@ -1172,8 +1062,8 @@
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #334155;
       border: 3px solid #64748b;
@@ -1196,15 +1086,15 @@
     }
 
     .sink-hands-svg {
-      width: 150px;
-      height: 100px;
+      width: 140px;
+      height: 92px;
       filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.22));
     }
 
     .sink-food-wrapper {
       position: relative;
-      width: 118px;
-      height: 86px;
+      width: 112px;
+      height: 80px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1222,9 +1112,9 @@
     .drag-hint-tag {
       background: rgba(15, 23, 42, 0.85);
       color: #ffffff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       margin-top: 2px;
       white-space: nowrap;
@@ -1236,7 +1126,7 @@
 
     .sink-clean-meter {
       position: absolute;
-      bottom: 8px;
+      bottom: 7px;
       left: 14px;
       right: 14px;
       height: 8px;
@@ -1254,20 +1144,20 @@
     .sink-tray-bar {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 7px;
+      margin-top: 8px;
       flex-wrap: wrap;
     }
 
     .sink-select-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
+      gap: 7px;
+      padding: 6px 11px;
       border-radius: 10px;
       border: 2px solid #cbd5e1;
       background: #ffffff;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -1283,7 +1173,7 @@
     }
 
     .sink-pill-badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       padding: 2px 7px;
       border-radius: 999px;
       background: #f1f5f9;
@@ -1291,11 +1181,11 @@
 
     /* --- PREP COUNTER STYLES --- */
     .prep-guide-banner {
-      padding: 8px 12px;
+      padding: 7px 10px;
       border-radius: 10px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       border: 2px solid transparent;
     }
 
@@ -1322,9 +1212,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 9px;
       text-align: left;
       flex-wrap: wrap;
     }
@@ -1343,7 +1233,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .cutting-board-arena {
@@ -1356,26 +1246,26 @@
       );
       border: 4px solid #854d0e;
       border-radius: 14px;
-      padding: 12px;
+      padding: 10px;
       cursor: pointer;
       box-shadow: inset 0 2px 8px rgba(120, 53, 15, 0.25);
     }
 
     .board-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 900;
       letter-spacing: 0.05em;
       color: #5c3a21;
       background: rgba(255, 251, 235, 0.85);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
       display: inline-block;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .board-stage {
       position: relative;
-      height: 175px;
+      height: 156px;
       background: rgba(255, 255, 255, 0.28);
       border: 2px dashed rgba(120, 53, 15, 0.45);
       border-radius: 12px;
@@ -1387,8 +1277,8 @@
       left: 52%;
       top: 56%;
       transform: translate(-50%, -50%);
-      width: 210px;
-      height: 135px;
+      width: 200px;
+      height: 125px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1398,8 +1288,8 @@
 
     .cut-guideline {
       position: absolute;
-      top: 18px;
-      bottom: 18px;
+      top: 16px;
+      bottom: 16px;
       width: 0;
       border-left: 3px dashed #2563eb;
       transform: translateX(-50%);
@@ -1418,10 +1308,10 @@
       transform: translateX(-50%);
       background: #2563eb;
       color: #ffffff;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 900;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -1436,8 +1326,8 @@
       position: absolute;
       top: 54%;
       transform: translateY(-50%);
-      width: 145px;
-      height: 112px;
+      width: 140px;
+      height: 105px;
       pointer-events: none;
       transition: left 0.2s ease;
       z-index: 3;
@@ -1459,7 +1349,7 @@
 
     .gliding-knife {
       position: absolute;
-      top: 6px;
+      top: 5px;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
@@ -1470,20 +1360,20 @@
     }
 
     .gliding-knife.chopping {
-      top: 38px;
+      top: 34px;
     }
 
     .knife-handle {
       width: 14px;
-      height: 34px;
+      height: 30px;
       background: #1e293b;
       border-radius: 5px 5px 2px 2px;
       border: 2px solid #0f172a;
     }
 
     .knife-blade {
-      width: 24px;
-      height: 68px;
+      width: 22px;
+      height: 60px;
       background: linear-gradient(90deg, #f8fafc, #94a3b8);
       border: 2px solid #475569;
       border-radius: 2px 2px 12px 2px;
@@ -1504,11 +1394,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 8px;
       background: rgba(255, 251, 235, 0.92);
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       flex-wrap: wrap;
     }
 
@@ -1521,10 +1411,10 @@
       background: #fee2e2;
       color: #991b1b;
       border: 1.5px solid #dc2626;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 7px;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       cursor: pointer;
     }
 
@@ -1534,15 +1424,19 @@
 
     .safety-station-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
     }
 
     .safety-kit-card {
       background: #ffffff;
       border: 2px solid #cbd5e1;
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .safety-kit-card.healed {
@@ -1550,12 +1444,72 @@
       border-color: #16a34a;
     }
 
-    /* --- 4-BURNER STOVE & UTENSIL RACK STYLES --- */
+    .safety-kit-card.emergency {
+      background: #fef2f2;
+      border-color: #dc2626;
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.25);
+    }
+
+    /* --- 4-BURNER STOVE & OVERHEAD TOOL RACK STYLES --- */
+    .stove-safety-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mitts-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 2px solid #78350f;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mitts-toggle-pill.on {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #14532d;
+    }
+
+    .mitts-toggle-pill.off {
+      background: #fef3c7;
+      color: #78350f;
+      border-color: #d97706;
+    }
+
+    .stove-rack-bar {
+      background: linear-gradient(180deg, #475569 0%, #334155 100%);
+      border: 2.5px solid #1e293b;
+      border-radius: 12px;
+      padding: 6px;
+      margin-bottom: 6px;
+      position: relative;
+    }
+
+    .rack-rail-line {
+      position: absolute;
+      top: 10px;
+      left: 16px;
+      right: 16px;
+      height: 4px;
+      background: #94a3b8;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
     .stove-tools-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      position: relative;
+      z-index: 2;
     }
 
     .stove-tool-btn {
@@ -1563,8 +1517,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      padding: 7px 8px;
+      gap: 1px;
+      padding: 5px 4px;
       border-radius: 10px;
       border: 2px solid #cbd5e1;
       background: #ffffff;
@@ -1573,51 +1527,56 @@
     }
 
     .stove-tool-btn:hover {
-      border-color: #64748b;
+      transform: translateY(-2px);
+      border-color: #3b82f6;
     }
 
     .stove-tool-btn.equipped {
       background: #dcfce7;
       border-color: #16a34a;
-      box-shadow: 0 3px 8px rgba(22, 163, 74, 0.2);
+      box-shadow: 0 3px 8px rgba(22, 163, 74, 0.35);
     }
 
-    .tool-emoji {
-      font-size: 1.35rem;
-      line-height: 1.1;
+    .tool-svg-box {
+      width: 44px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .tool-label {
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 0.72rem;
+      font-weight: 900;
       color: var(--text-main);
     }
 
     .tool-sub {
-      font-size: 0.66rem;
+      font-size: 0.6rem;
       font-weight: 700;
       color: var(--text-muted);
+      line-height: 1.1;
     }
 
     .four-burner-stovetop {
       background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
       border: 3px solid #0f172a;
       border-radius: 14px;
-      padding: 10px;
+      padding: 7px;
       box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
     }
 
     .burners-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 7px;
     }
 
     .burner-cell {
       background: #0f172a;
       border: 2px solid #475569;
       border-radius: 12px;
-      padding: 8px 10px;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1634,16 +1593,22 @@
       box-shadow: inset 0 0 14px rgba(249, 115, 22, 0.25);
     }
 
+    .burner-cell.on-fire {
+      border-color: #ef4444;
+      background: #2a0a0a;
+      box-shadow: inset 0 0 18px rgba(239, 68, 68, 0.5);
+    }
+
     .burner-cell-header {
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .burner-pos-name {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       color: #94a3b8;
@@ -1654,10 +1619,10 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       border: 2px solid #64748b;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 900;
       cursor: pointer;
     }
@@ -1674,21 +1639,21 @@
     }
 
     .knob-dial {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: currentColor;
     }
 
     .burner-coil-ring {
-      width: 112px;
-      height: 84px;
+      width: 100px;
+      height: 68px;
       border-radius: 50%;
       border: 4px dashed #475569;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 2px 0;
+      margin: 1px 0;
       position: relative;
     }
 
@@ -1698,11 +1663,12 @@
     }
 
     .placed-cookware {
-      width: 108px;
-      height: 82px;
+      width: 96px;
+      height: 66px;
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
     }
 
     .cookware-svg {
@@ -1713,32 +1679,32 @@
     }
 
     .empty-coil-hint {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 700;
       color: #94a3b8;
       text-align: center;
-      padding: 0 6px;
+      padding: 0 5px;
     }
 
     .burner-item-title {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: #f8fafc;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .burner-empty-sub {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       color: #94a3b8;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .burner-alert {
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .burner-alert.cooking {
@@ -1753,27 +1719,27 @@
 
     .burner-alert.flip,
     .burner-alert.stir {
-      background: #fef08a;
-      color: #713f12;
+      background: #bbf7d0;
+      color: #14532d;
+      border: 1px solid #16a34a;
     }
 
     .burner-alert.ready {
       background: #bbf7d0;
       color: #14532d;
+      border: 1px solid #16a34a;
     }
 
-    .stove-prep-tray {
-      margin-top: 10px;
-      background: #f1f5f9;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 8px 10px;
+    .burner-alert.fire {
+      background: #dc2626;
+      color: #ffffff;
+      border: 1px solid #fecaca;
     }
 
     .cook-bar-track {
       position: relative;
       width: 100%;
-      height: 14px;
+      height: 12px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -1784,40 +1750,88 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 75%;
-      width: 25%;
-      background: rgba(34, 197, 94, 0.35);
+      left: 72%;
+      width: 16%;
+      background: rgba(34, 197, 94, 0.45);
       border-left: 2px dashed #15803d;
+      border-right: 2px dashed #15803d;
+    }
+
+    .cook-burn-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 88%;
+      width: 12%;
+      background: rgba(220, 38, 38, 0.45);
+      border-left: 2px solid #991b1b;
     }
 
     .cook-bar-fill {
       height: 100%;
       background: #f97316;
-      transition: width 0.12s linear;
+      transition: width 0.08s linear;
     }
 
-    .cook-bar-fill.in-zone {
-      background: var(--accent-green);
+    .cook-bar-fill.in-green {
+      background: #16a34a;
+    }
+
+    .cook-bar-fill.in-red {
+      background: #dc2626;
+    }
+
+    .stove-prep-tray {
+      margin-top: 6px;
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 6px 8px;
+    }
+
+    .waiting-food-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .waiting-food-chip.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+
+    .waiting-food-chip.burnt {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
     }
 
     /* --- PLATING WINDOW & SCORECARD --- */
     .plating-drag-workspace {
       display: grid;
       grid-template-columns: 0.88fr 1.12fr;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .reference-card {
       background: #fffbeb;
       border: 2px dashed #f59e0b;
       border-radius: 14px;
-      padding: 10px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .ref-card-header {
@@ -1825,7 +1839,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 900;
       color: #78350f;
     }
@@ -1833,15 +1847,15 @@
     .ref-style-pill {
       background: #fef3c7;
       border: 1px solid #f59e0b;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
     }
 
     .mini-ref-plate {
       position: relative;
-      width: 152px;
-      height: 152px;
+      width: 138px;
+      height: 138px;
       border-radius: 50%;
       background: radial-gradient(circle, #ffffff 60%, #e2e8f0 100%);
       border: 4px solid #94a3b8;
@@ -1850,7 +1864,7 @@
 
     .mini-plate-rim {
       position: absolute;
-      inset: 14px;
+      inset: 12px;
       border-radius: 50%;
       border: 1.5px dashed #cbd5e1;
       pointer-events: none;
@@ -1866,16 +1880,16 @@
     }
 
     .ref-piece-art {
-      width: 40px;
-      height: 28px;
+      width: 36px;
+      height: 24px;
     }
 
     .ref-piece-label {
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       font-weight: 800;
       background: rgba(15, 23, 42, 0.78);
       color: #ffffff;
-      padding: 1px 5px;
+      padding: 1px 4px;
       border-radius: 4px;
       white-space: nowrap;
     }
@@ -1888,11 +1902,11 @@
     }
 
     .ref-legend-chip {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       background: #ffffff;
       border: 1px solid #fde68a;
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 6px;
       color: #451a03;
     }
@@ -1901,13 +1915,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .live-ceramic-plate {
       position: relative;
-      width: 224px;
-      height: 224px;
+      width: 204px;
+      height: 204px;
       border-radius: 50%;
       background: radial-gradient(circle, #ffffff 62%, #e2e8f0 100%);
       border: 7px solid #cbd5e1;
@@ -1917,7 +1931,7 @@
 
     .live-plate-inner-rim {
       position: absolute;
-      inset: 20px;
+      inset: 18px;
       border-radius: 50%;
       border: 2px dashed #cbd5e1;
       pointer-events: none;
@@ -1929,8 +1943,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px;
-      font-size: 0.74rem;
+      padding: 24px;
+      font-size: 0.72rem;
       font-weight: 800;
       color: #94a3b8;
       letter-spacing: 0.04em;
@@ -1939,8 +1953,8 @@
 
     .plate-target-ring {
       position: absolute;
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 2px dashed #94a3b8;
       background: rgba(241, 245, 249, 0.55);
@@ -1948,7 +1962,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      font-size: 0.95rem;
       opacity: 0.55;
       pointer-events: none;
       transition: border-color 0.15s ease, background 0.15s ease;
@@ -1976,13 +1990,13 @@
     }
 
     .plated-art-box {
-      width: 60px;
-      height: 44px;
+      width: 54px;
+      height: 40px;
       filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.25));
     }
 
     .plated-food-tag {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 800;
       background: rgba(15, 23, 42, 0.85);
       color: #ffffff;
@@ -1999,7 +2013,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-main);
     }
 
@@ -2007,23 +2021,23 @@
       background: #f1f5f9;
       border: 2px solid #cbd5e1;
       border-radius: 12px;
-      padding: 8px 10px;
+      padding: 7px 9px;
     }
 
     .plating-dock-items {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
 
     .dock-food-card {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: #ffffff;
       border: 2px solid #93c5fd;
       border-radius: 10px;
-      padding: 6px 8px;
+      padding: 5px 7px;
       cursor: grab;
       touch-action: none;
       text-align: left;
@@ -2048,29 +2062,29 @@
     }
 
     .dock-art-wrap {
-      width: 44px;
-      height: 32px;
+      width: 40px;
+      height: 28px;
       flex-shrink: 0;
     }
 
     .dock-food-info {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      font-size: 0.76rem;
+      gap: 1px;
+      font-size: 0.74rem;
       overflow: hidden;
     }
 
     .dock-food-status {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: var(--text-muted);
     }
 
     .plating-drag-ghost {
       position: fixed;
-      width: 68px;
-      height: 50px;
+      width: 64px;
+      height: 46px;
       transform: translate(-50%, -50%);
       pointer-events: none;
       z-index: 9999;
@@ -2078,29 +2092,29 @@
     }
 
     .basin-desc {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .scorecard-box {
       background: #f8fafc;
       border: 2px solid #cbd5e1;
       border-radius: 14px;
-      padding: 18px;
+      padding: 14px;
     }
 
     .scorecard-icons {
-      font-size: 2.2rem;
+      font-size: 2rem;
       letter-spacing: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .scorecard-stats {
       display: flex;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
@@ -2108,20 +2122,20 @@
       background: #ffffff;
       border: 2px solid #cbd5e1;
       border-radius: 10px;
-      padding: 8px 14px;
+      padding: 7px 12px;
       display: flex;
       flex-direction: column;
-      min-width: 130px;
+      min-width: 120px;
     }
 
     .stat-pill span {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--text-muted);
     }
 
     .stat-pill strong {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--text-main);
     }
 
@@ -2129,23 +2143,23 @@
       background: #dcfce7;
       color: #166534;
       border: 2px solid var(--accent-green);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       display: inline-block;
     }
 
     .toast {
       position: absolute;
-      top: 12px;
+      top: 48px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(45, 36, 28, 0.94);
       color: #ffffff;
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       border: 2px solid #f59e0b;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -2156,15 +2170,15 @@
 
     .interact-banner {
       position: absolute;
-      bottom: 58px;
+      bottom: 54px;
       left: 50%;
       transform: translateX(-50%);
       background: #fef3c7;
       color: #78350f;
       border: 2px solid #f59e0b;
-      padding: 7px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       z-index: 9;
       white-space: nowrap;
@@ -2175,77 +2189,65 @@
     }
 
     @media (max-width: 760px) {
-      .compact-checklist {
-        display: none;
+      .top-right-hud {
+        top: 6px;
+        right: 6px;
+        gap: 5px;
+      }
+      .mini-stat-pill,
+      .ticket-toggle-btn {
+        padding: 4px 8px;
+        font-size: 0.72rem;
+      }
+      .sound-toggle-btn {
+        padding: 4px 7px;
+        font-size: 0.75rem;
       }
       .floating-dock {
-        bottom: 8px;
-        left: 8px;
+        bottom: 6px;
+        left: 6px;
         gap: 5px;
       }
       .dock-pill,
       .dock-slot {
         padding: 4px 8px;
-        font-size: 0.72rem;
+        font-size: 0.7rem;
       }
       .illustrated-kitchen-scene,
       .plating-drag-workspace,
       .plating-dock-items {
         grid-template-columns: 1fr;
       }
+      .stove-tools-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
   </style>
 </head>
 <body>
   <div id="game-shell">
-    <!-- SLEEK GAME-STYLE TOP BAR (TICKETS + RECIPE BOOK + GAUGES) -->
-    <header id="top-hud">
-      <div id="ticket-strip" class="ticket-strip">
-        <div id="active-ticket-pill" class="active-ticket-card" title="Click to view active order ticket">
-          <div class="ticket-color-cap" id="ticket-cap-color"></div>
-          <div class="ticket-card-body">
-            <span class="ticket-mini-badge" id="order-badge">ORDER 1/5</span>
-            <div class="ticket-dish-visual" id="ticket-dish-icons">🍽️</div>
-            <strong id="recipe-title">Incoming Order</strong>
-          </div>
-          <div class="ticket-page-curl"></div>
-        </div>
-
-        <div class="compact-checklist" id="compact-checklist">
-          <ul id="recipe-steps" class="step-list">
-            <li class="step-item active">Accept the incoming order ticket to begin cooking!</li>
-          </ul>
-        </div>
-
-        <button type="button" id="btn-change-recipe" class="recipe-book-btn" title="View Order Ticket &amp; Recipe Guide">
-          <span class="book-rings"><span></span><span></span><span></span><span></span></span>
-          <span class="book-emoji">📖</span>
-        </button>
-      </div>
-
-      <!-- Visual Timer & Safety Star Gauges -->
-      <div class="hud-gauges">
-        <div class="gauge-pill" title="Shift Order Timer">
-          <div class="gauge-icon-circle timer-icon">⏱️</div>
-          <div class="gauge-bar-wrap">
-            <div id="timer-meter-fill" class="gauge-fill green" style="width: 100%;"></div>
-            <span id="shift-timer" class="gauge-overlay-text">--:--</span>
-          </div>
-        </div>
-
-        <div class="gauge-pill" title="Kitchen Safety Rating">
-          <div class="gauge-icon-circle star-icon">⭐</div>
-          <div class="gauge-bar-wrap">
-            <div id="safety-meter-fill" class="gauge-fill blue" style="width: 100%;"></div>
-            <span id="safety-score-text" class="gauge-overlay-text">100%</span>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- FULL-SIZE KITCHEN VIEWPORT -->
+    <!-- FULL-SIZE KITCHEN VIEWPORT (NO TOP HEADER, ZERO SCROLLING) -->
     <main id="viewport-container">
       <canvas id="kitchen-canvas" width="960" height="540" aria-label="Interactive Kitchen Simulator"></canvas>
+
+      <!-- Upper-Right Compact Status, Sound Toggle & Order Ticket Button -->
+      <div class="top-right-hud">
+        <div id="timer-pill" class="mini-stat-pill" title="Order Timer">
+          <span>⏱️</span>
+          <span id="shift-timer">--:--</span>
+        </div>
+        <div class="mini-stat-pill" title="Kitchen Safety Rating">
+          <span>⭐</span>
+          <span id="safety-score-text">100%</span>
+        </div>
+        <button type="button" id="btn-toggle-sound" class="sound-toggle-btn" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+          🔊
+        </button>
+        <button type="button" id="btn-open-ticket" class="ticket-toggle-btn" title="View or Close Order Ticket">
+          <span>📋</span>
+          <span id="order-badge">Order 1/5</span>
+        </button>
+      </div>
 
       <!-- Feedback Toast Notification -->
       <div id="feedback-toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -2268,8 +2270,8 @@
         </div>
 
         <div class="dock-slot" id="slot-ppe">
-          <span class="slot-icon" id="ppe-icon">🧯</span>
-          <span class="slot-name" id="ppe-name">None</span>
+          <span class="slot-icon" id="ppe-icon">🖐️</span>
+          <span class="slot-name" id="ppe-name">No Mitts</span>
         </div>
       </div>
 
@@ -2286,13 +2288,14 @@
         <button type="button" id="btn-mobile-interact" class="action-btn">USE</button>
       </div>
 
-      <!-- SINGLE INCOMING ORDER TICKET OVERLAY (5-Order Shift) -->
-      <section id="recipe-picker-overlay" class="overlay-screen" aria-label="Incoming Order Ticket">
+      <!-- ORDER TICKET OVERLAY (OPEN/CLOSE ANYTIME) -->
+      <section id="recipe-picker-overlay" class="overlay-screen" aria-label="Order Ticket">
         <div class="picker-panel">
+          <button type="button" id="btn-close-ticket" class="picker-close-btn hidden">✕ Close</button>
           <div class="picker-header">
             <span class="picker-kicker" id="shift-progress-kicker">SHIFT ORDER 1 OF 5</span>
-            <h2>Incoming Order Ticket</h2>
-            <p>Complete 5 randomly generated orders to finish your kitchen shift!</p>
+            <h2 id="ticket-modal-heading">Incoming Order Ticket</h2>
+            <p id="ticket-modal-sub">Complete 5 randomly generated orders to finish your kitchen shift!</p>
           </div>
           <div id="recipe-cards-grid" class="recipe-grid"></div>
         </div>
@@ -2313,7 +2316,7 @@
 
   <script>
   /* ==========================================================================
-     PART 1: KITCHEN DATA, SVG FOOD ILLUSTRATIONS & RECIPES
+     PART 1: KITCHEN DATA, SVG ILLUSTRATIONS & RECIPES
      ========================================================================== */
   const SAFETY_RULES = {
     UNWASHED_HANDS_PENALTY: 15,
@@ -2323,6 +2326,18 @@
     BURNED_FOOD_PENALTY: 15,
     NO_OVEN_MITTS_PENALTY: 10,
     SLOPPY_PLATING_PENALTY: 5
+  };
+
+  // Dashed chop guideline percentages aligned across each ingredient's centered SVG body on the cutting board
+  const PREP_CUT_POSITIONS = {
+    tomato: [44, 49.5, 54.5, 60],
+    lettuce: [44, 49.5, 54.5, 60],
+    onion: [45.5, 50, 54, 58.5],
+    potato: [43.5, 49, 55, 60.5],
+    mushroom: [44, 49.5, 54.5, 60],
+    bell_pepper: [45.5, 50, 54, 58.5],
+    raw_chicken: [47.5, 51, 54.5, 58],
+    default: [44, 49.5, 54.5, 60]
   };
 
   const FOOD_ART_SVG = {
@@ -2346,25 +2361,33 @@
     sauce_jar: `<svg viewBox="0 0 64 48" class="food-svg"><rect x="20" y="14" width="24" height="28" rx="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><rect x="22" y="9" width="20" height="5" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="1.8"/><rect x="23" y="22" width="18" height="11" rx="2" fill="#fef3c7"/></svg>`
   };
 
+  const STOVE_TOOL_SVG = {
+    pot: `<svg viewBox="0 0 64 44" class="food-svg"><rect x="6" y="18" width="8" height="5" rx="2.5" fill="#1e293b"/><rect x="50" y="18" width="8" height="5" rx="2.5" fill="#1e293b"/><rect x="14" y="13" width="36" height="22" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2"/><ellipse cx="32" cy="13" rx="18" ry="6" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/></svg>`,
+    pan: `<svg viewBox="0 0 64 44" class="food-svg"><rect x="40" y="20" width="20" height="5" rx="2.5" fill="#1e293b"/><ellipse cx="24" cy="24" rx="19" ry="11" fill="#334155" stroke="#0f172a" stroke-width="2"/><ellipse cx="24" cy="22" rx="14" ry="8" fill="#475569"/></svg>`,
+    spatula: `<svg viewBox="0 0 64 44" class="food-svg"><rect x="8" y="20" width="24" height="5" rx="2.5" fill="#78350f"/><rect x="31" y="21" width="10" height="3" fill="#94a3b8"/><path d="M41 13 L56 15 L56 30 L41 32 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/><line x1="45" y1="18" x2="52" y2="18.5" stroke="#475569" stroke-width="1.5"/><line x1="45" y1="22.5" x2="52" y2="22.5" stroke="#475569" stroke-width="1.5"/><line x1="45" y1="27" x2="52" y2="26.5" stroke="#475569" stroke-width="1.5"/></svg>`,
+    spoon: `<svg viewBox="0 0 64 44" class="food-svg"><rect x="8" y="20" width="32" height="5" rx="2.5" fill="#b45309" stroke="#78350f" stroke-width="1.2"/><ellipse cx="47" cy="22.5" rx="10" ry="7" fill="#d97706" stroke="#78350f" stroke-width="1.6"/></svg>`,
+    hand: `<svg viewBox="0 0 64 44" class="food-svg"><rect x="20" y="18" width="24" height="20" rx="8" fill="#f1c27d" stroke="#78350f" stroke-width="2"/><rect x="20" y="7" width="4.5" height="14" rx="2" fill="#f1c27d" stroke="#78350f" stroke-width="1.5"/><rect x="26" y="5" width="4.5" height="16" rx="2" fill="#f1c27d" stroke="#78350f" stroke-width="1.5"/><rect x="32" y="6" width="4.5" height="15" rx="2" fill="#f1c27d" stroke="#78350f" stroke-width="1.5"/><rect x="38" y="9" width="4.5" height="12" rx="2" fill="#f1c27d" stroke="#78350f" stroke-width="1.5"/></svg>`
+  };
+
   const INGREDIENTS = {
     tomato: { id: "tomato", name: "Fresh Tomato", icon: "🍅", artKey: "tomato", storage: "pantry", shelf: "produce", isRawMeat: false, needsWash: true, needsChop: true, needsCook: false, cookTime: 0 },
     lettuce: { id: "lettuce", name: "Crisp Lettuce", icon: "🥬", artKey: "lettuce", storage: "pantry", shelf: "produce", isRawMeat: false, needsWash: true, needsChop: true, needsCook: false, cookTime: 0 },
-    onion: { id: "onion", name: "Yellow Onion", icon: "🧅", artKey: "onion", storage: "pantry", shelf: "produce", isRawMeat: false, needsWash: true, needsChop: true, needsCook: true, cookTime: 4, cookMode: "saute" },
-    potato: { id: "potato", name: "Russet Potato", icon: "🥔", artKey: "potato", storage: "pantry", shelf: "produce", isRawMeat: false, needsWash: true, needsChop: true, needsCook: true, cookTime: 5, cookMode: "boil" },
-    mushroom: { id: "mushroom", name: "Button Mushrooms", icon: "🍄", artKey: "mushroom", storage: "pantry", shelf: "produce", isRawMeat: false, needsWash: true, needsChop: true, needsCook: true, cookTime: 4, cookMode: "saute" },
-    bell_pepper: { id: "bell_pepper", name: "Bell Pepper", icon: "🫑", artKey: "bell_pepper", storage: "pantry", shelf: "produce", isRawMeat: false, needsWash: true, needsChop: true, needsCook: true, cookTime: 4, cookMode: "saute" },
+    onion: { id: "onion", name: "Yellow Onion", cookedName: "Sauteed Onion", icon: "🧅", artKey: "onion", storage: "pantry", shelf: "produce", isRawMeat: false, needsWash: true, needsChop: true, needsCook: true, cookTime: 10, cookMode: "saute" },
+    potato: { id: "potato", name: "Russet Potato", cookedName: "Boiled Potato", icon: "🥔", artKey: "potato", storage: "pantry", shelf: "produce", isRawMeat: false, needsWash: true, needsChop: true, needsCook: true, cookTime: 10, cookMode: "boil" },
+    mushroom: { id: "mushroom", name: "Button Mushrooms", cookedName: "Sauteed Mushrooms", icon: "🍄", artKey: "mushroom", storage: "pantry", shelf: "produce", isRawMeat: false, needsWash: true, needsChop: true, needsCook: true, cookTime: 10, cookMode: "saute" },
+    bell_pepper: { id: "bell_pepper", name: "Bell Pepper", cookedName: "Sauteed Bell Pepper", icon: "🫑", artKey: "bell_pepper", storage: "pantry", shelf: "produce", isRawMeat: false, needsWash: true, needsChop: true, needsCook: true, cookTime: 10, cookMode: "saute" },
     bun: { id: "bun", name: "Brioche Bun", icon: "🍞", artKey: "bun", storage: "pantry", shelf: "dry", isRawMeat: false, needsWash: false, needsChop: false, needsCook: false, cookTime: 0 },
-    pasta: { id: "pasta", name: "Dry Penne Pasta", icon: "🍝", artKey: "pasta", storage: "pantry", shelf: "dry", isRawMeat: false, needsWash: false, needsChop: false, needsCook: true, cookTime: 5, cookMode: "boil" },
-    rice: { id: "rice", name: "Jasmine Rice", icon: "🍚", artKey: "rice", storage: "pantry", shelf: "dry", isRawMeat: false, needsWash: false, needsChop: false, needsCook: true, cookTime: 5, cookMode: "boil" },
+    pasta: { id: "pasta", name: "Dry Penne Pasta", cookedName: "Cooked Penne Pasta", icon: "🍝", artKey: "pasta", storage: "pantry", shelf: "dry", isRawMeat: false, needsWash: false, needsChop: false, needsCook: true, cookTime: 10, cookMode: "boil" },
+    rice: { id: "rice", name: "Jasmine Rice", cookedName: "Steamed Jasmine Rice", icon: "🍚", artKey: "rice", storage: "pantry", shelf: "dry", isRawMeat: false, needsWash: false, needsChop: false, needsCook: true, cookTime: 10, cookMode: "boil" },
     tortilla: { id: "tortilla", name: "Warm Flour Tortilla", icon: "🫓", artKey: "tortilla", storage: "pantry", shelf: "dry", isRawMeat: false, needsWash: false, needsChop: false, needsCook: false, cookTime: 0 },
-    raw_beef: { id: "raw_beef", name: "Raw Beef Patty", icon: "🥩", artKey: "raw_beef", storage: "fridge", shelf: "meat", isRawMeat: true, needsWash: false, needsChop: false, needsCook: true, cookTime: 6, cookMode: "sear" },
-    raw_chicken: { id: "raw_chicken", name: "Raw Chicken Breast", icon: "🍗", artKey: "raw_chicken", storage: "fridge", shelf: "meat", isRawMeat: true, needsWash: false, needsChop: true, needsCook: true, cookTime: 6, cookMode: "sear" },
-    raw_salmon: { id: "raw_salmon", name: "Raw Salmon Fillet", icon: "🐟", artKey: "raw_salmon", storage: "fridge", shelf: "meat", isRawMeat: true, needsWash: false, needsChop: false, needsCook: true, cookTime: 5, cookMode: "sear" },
-    raw_egg: { id: "raw_egg", name: "Farm Eggs", icon: "🥚", artKey: "raw_egg", storage: "fridge", shelf: "dairy", isRawMeat: true, needsWash: false, needsChop: false, needsCook: true, cookTime: 4, cookMode: "sear" },
+    raw_beef: { id: "raw_beef", name: "Raw Beef Patty", cookedName: "Cooked Beef Patty", icon: "🥩", artKey: "raw_beef", storage: "fridge", shelf: "meat", isRawMeat: true, needsWash: false, needsChop: false, needsCook: true, cookTime: 10, cookMode: "sear" },
+    raw_chicken: { id: "raw_chicken", name: "Raw Chicken Breast", cookedName: "Cooked Chicken Breast", icon: "🍗", artKey: "raw_chicken", storage: "fridge", shelf: "meat", isRawMeat: true, needsWash: false, needsChop: true, needsCook: true, cookTime: 10, cookMode: "sear" },
+    raw_salmon: { id: "raw_salmon", name: "Raw Salmon Fillet", cookedName: "Cooked Salmon Fillet", icon: "🐟", artKey: "raw_salmon", storage: "fridge", shelf: "meat", isRawMeat: true, needsWash: false, needsChop: false, needsCook: true, cookTime: 10, cookMode: "sear" },
+    raw_egg: { id: "raw_egg", name: "Farm Eggs", cookedName: "Cooked Eggs", icon: "🥚", artKey: "raw_egg", storage: "fridge", shelf: "dairy", isRawMeat: true, needsWash: false, needsChop: false, needsCook: true, cookTime: 10, cookMode: "sear" },
     cheese: { id: "cheese", name: "Cheddar Cheese", icon: "🧀", artKey: "cheese", storage: "fridge", shelf: "dairy", isRawMeat: false, needsWash: false, needsChop: false, needsCook: false, cookTime: 0 },
     milk: { id: "milk", name: "Whole Milk", icon: "🥛", artKey: "milk", storage: "fridge", shelf: "dairy", isRawMeat: false, needsWash: false, needsChop: false, needsCook: false, cookTime: 0 },
     butter: { id: "butter", name: "Creamery Butter", icon: "🧈", artKey: "butter", storage: "fridge", shelf: "dairy", isRawMeat: false, needsWash: false, needsChop: false, needsCook: false, cookTime: 0 },
-    sauce_jar: { id: "sauce_jar", name: "Marinara Sauce", icon: "🫙", artKey: "sauce_jar", storage: "fridge", shelf: "door", isRawMeat: false, needsWash: false, needsChop: false, needsCook: true, cookTime: 3, cookMode: "boil" }
+    sauce_jar: { id: "sauce_jar", name: "Marinara Sauce", cookedName: "Simmered Marinara Sauce", icon: "🫙", artKey: "sauce_jar", storage: "fridge", shelf: "door", isRawMeat: false, needsWash: false, needsChop: false, needsCook: true, cookTime: 10, cookMode: "boil" }
   };
 
   const BASE_RECIPES = [
@@ -2372,7 +2395,7 @@
       id: "classic_burger",
       name: "Classic Safety Burger",
       difficulty: "Beginner",
-      baseTime: 105,
+      baseTime: 135,
       description: "A juicy seared beef patty with crisp washed produce on a brioche bun.",
       baseIngredients: ["raw_beef", "lettuce", "bun"],
       substitutions: [
@@ -2385,7 +2408,7 @@
       id: "chicken_bowl",
       name: "Grilled Chicken Rice Bowl",
       difficulty: "Intermediate",
-      baseTime: 130,
+      baseTime: 165,
       description: "Diced chicken breast seared golden with steamed jasmine rice and veggies.",
       baseIngredients: ["raw_chicken", "rice", "bell_pepper"],
       substitutions: [
@@ -2398,7 +2421,7 @@
       id: "garden_omelet",
       name: "Veggie & Cheese Omelet",
       difficulty: "Beginner",
-      baseTime: 100,
+      baseTime: 130,
       description: "Fluffy farm eggs folded with washed produce and sharp cheddar.",
       baseIngredients: ["raw_egg", "tomato", "cheese"],
       substitutions: [
@@ -2411,7 +2434,7 @@
       id: "marinara_pasta",
       name: "Rustic Marinara Penne",
       difficulty: "Intermediate",
-      baseTime: 120,
+      baseTime: 155,
       description: "Al dente penne pasta tossed in simmered marinara with fresh vegetables.",
       baseIngredients: ["pasta", "sauce_jar", "mushroom"],
       substitutions: [
@@ -2424,7 +2447,7 @@
       id: "salmon_dinner",
       name: "Pan-Seared Salmon & Potatoes",
       difficulty: "Pro Chef",
-      baseTime: 140,
+      baseTime: 175,
       description: "Crispy-skin salmon fillet served with boiled potatoes and crisp greens.",
       baseIngredients: ["raw_salmon", "potato", "lettuce"],
       substitutions: [
@@ -2436,7 +2459,285 @@
   ];
 
   /* ==========================================================================
-     PART 2: CORE SIMULATION & RENDERING ENGINE
+     PART 2: WEB AUDIO SOUND EFFECTS SYNTHESIZER (ZERO EXTERNAL ASSETS)
+     ========================================================================== */
+  const SoundFX = (function () {
+    let audioCtx = null;
+    let muted = false;
+    let noiseBuffer = null;
+
+    // Continuous looping audio nodes for running sink water & active stove burners/sizzling
+    let sinkLoopNodes = null;
+    let stoveLoopNodes = null;
+    let sinkLoopWanted = false;
+    let stoveLoopState = "off"; // "off" | "burner" | "sizzle"
+
+    function ensureContext() {
+      if (muted) return null;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      if (!noiseBuffer && audioCtx) {
+        const sampleRate = audioCtx.sampleRate;
+        const length = sampleRate * 2.0;
+        noiseBuffer = audioCtx.createBuffer(1, length, sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+      }
+      return audioCtx;
+    }
+
+    // Starts or stops the continuous running tap water sound loop
+    function syncSinkLoop(active) {
+      sinkLoopWanted = Boolean(active);
+      if (muted || !sinkLoopWanted) {
+        if (sinkLoopNodes) {
+          try {
+            sinkLoopNodes.src.stop();
+            sinkLoopNodes.src.disconnect();
+            sinkLoopNodes.gain.disconnect();
+          } catch (_) {}
+          sinkLoopNodes = null;
+        }
+        return;
+      }
+
+      const ctx = ensureContext();
+      if (!ctx || !noiseBuffer || sinkLoopNodes) return;
+
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+      src.loop = true;
+
+      // Bandpass + lowpass shaping for realistic steady tap stream
+      const bandpass = ctx.createBiquadFilter();
+      bandpass.type = "bandpass";
+      bandpass.frequency.setValueAtTime(1100, ctx.currentTime);
+      bandpass.Q.setValueAtTime(0.65, ctx.currentTime);
+
+      const lowpass = ctx.createBiquadFilter();
+      lowpass.type = "lowpass";
+      lowpass.frequency.setValueAtTime(2400, ctx.currentTime);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.055, ctx.currentTime + 0.12);
+
+      src.connect(bandpass);
+      bandpass.connect(lowpass);
+      lowpass.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+
+      sinkLoopNodes = { src, gain };
+    }
+
+    // Starts, updates, or stops the continuous stove burner / sizzling loop
+    function syncStoveLoop(mode) {
+      // mode: "off" | "burner" | "sizzle"
+      stoveLoopState = mode;
+      if (muted || mode === "off") {
+        if (stoveLoopNodes) {
+          try {
+            stoveLoopNodes.noiseSrc.stop();
+            stoveLoopNodes.humOsc.stop();
+            stoveLoopNodes.noiseSrc.disconnect();
+            stoveLoopNodes.humOsc.disconnect();
+            stoveLoopNodes.masterGain.disconnect();
+          } catch (_) {}
+          stoveLoopNodes = null;
+        }
+        return;
+      }
+
+      const ctx = ensureContext();
+      if (!ctx || !noiseBuffer) return;
+
+      if (!stoveLoopNodes) {
+        // 1. High-passed filtered noise for gas hiss & hot pan sizzle
+        const noiseSrc = ctx.createBufferSource();
+        noiseSrc.buffer = noiseBuffer;
+        noiseSrc.loop = true;
+
+        const noiseFilter = ctx.createBiquadFilter();
+        noiseFilter.type = "bandpass";
+        noiseFilter.frequency.setValueAtTime(mode === "sizzle" ? 3400 : 1900, ctx.currentTime);
+        noiseFilter.Q.setValueAtTime(mode === "sizzle" ? 0.9 : 1.4, ctx.currentTime);
+
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(mode === "sizzle" ? 0.048 : 0.022, ctx.currentTime);
+
+        // 2. Low electric/gas burner warmth hum
+        const humOsc = ctx.createOscillator();
+        humOsc.type = "sawtooth";
+        humOsc.frequency.setValueAtTime(60, ctx.currentTime);
+
+        const humFilter = ctx.createBiquadFilter();
+        humFilter.type = "lowpass";
+        humFilter.frequency.setValueAtTime(140, ctx.currentTime);
+
+        const humGain = ctx.createGain();
+        humGain.gain.setValueAtTime(0.028, ctx.currentTime);
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(1.0, ctx.currentTime + 0.15);
+
+        noiseSrc.connect(noiseFilter);
+        noiseFilter.connect(noiseGain);
+        noiseGain.connect(masterGain);
+
+        humOsc.connect(humFilter);
+        humFilter.connect(humGain);
+        humGain.connect(masterGain);
+
+        masterGain.connect(ctx.destination);
+
+        noiseSrc.start();
+        humOsc.start();
+
+        stoveLoopNodes = {
+          noiseSrc,
+          noiseFilter,
+          noiseGain,
+          humOsc,
+          masterGain,
+          currentMode: mode
+        };
+      } else if (stoveLoopNodes.currentMode !== mode) {
+        // Smoothly morph between plain burner hiss and active food sizzle
+        const now = ctx.currentTime;
+        stoveLoopNodes.noiseFilter.frequency.setTargetAtTime(mode === "sizzle" ? 3400 : 1900, now, 0.08);
+        stoveLoopNodes.noiseFilter.Q.setTargetAtTime(mode === "sizzle" ? 0.9 : 1.4, now, 0.08);
+        stoveLoopNodes.noiseGain.gain.setTargetAtTime(mode === "sizzle" ? 0.048 : 0.022, now, 0.08);
+        stoveLoopNodes.currentMode = mode;
+      }
+    }
+
+    function playTone(freq, type, duration, gainVal, delay = 0, endFreq = null) {
+      const ctx = ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq) {
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playFilteredNoise(filterType, freq, duration, gainVal) {
+      const ctx = ensureContext();
+      if (!ctx || !noiseBuffer) return;
+      const now = ctx.currentTime;
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = filterType;
+      filter.frequency.setValueAtTime(freq, now);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(gainVal, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + duration + 0.02);
+    }
+
+    return {
+      isMuted: () => muted,
+      toggleMute: () => {
+        muted = !muted;
+        if (muted) {
+          syncSinkLoop(false);
+          syncStoveLoop("off");
+        } else {
+          ensureContext();
+          playTone(587.33, "sine", 0.12, 0.12);
+          if (sinkLoopWanted) syncSinkLoop(true);
+          if (stoveLoopState !== "off") syncStoveLoop(stoveLoopState);
+        }
+        return muted;
+      },
+      setSinkRunning: (isRunning) => {
+        syncSinkLoop(isRunning);
+      },
+      setStoveLoop: (mode) => {
+        syncStoveLoop(mode);
+      },
+      stopAllLoops: () => {
+        sinkLoopWanted = false;
+        stoveLoopState = "off";
+        syncSinkLoop(false);
+        syncStoveLoop("off");
+      },
+      pickup: () => {
+        playTone(440, "sine", 0.09, 0.12, 0, 660);
+      },
+      chop: () => {
+        playFilteredNoise("bandpass", 950, 0.08, 0.22);
+        playTone(170, "triangle", 0.07, 0.18, 0, 75);
+      },
+      scrub: () => {
+        playFilteredNoise("bandpass", 1800, 0.07, 0.08);
+      },
+      waterToggle: (on) => {
+        if (on) {
+          playFilteredNoise("lowpass", 1200, 0.28, 0.14);
+        } else {
+          playTone(320, "sine", 0.08, 0.08, 0, 200);
+        }
+      },
+      sizzleTick: () => {
+        playFilteredNoise("highpass", 2800, 0.16, 0.055);
+      },
+      greenReady: () => {
+        playTone(659.25, "sine", 0.14, 0.14, 0);
+        playTone(880, "sine", 0.22, 0.14, 0.08);
+      },
+      flipOrStir: () => {
+        playTone(360, "triangle", 0.12, 0.15, 0, 540);
+      },
+      penalty: () => {
+        playTone(195, "sawtooth", 0.18, 0.14, 0, 150);
+        playTone(155, "sawtooth", 0.24, 0.14, 0.14, 120);
+      },
+      alarm: () => {
+        playTone(740, "square", 0.14, 0.11, 0);
+        playTone(520, "square", 0.16, 0.11, 0.15);
+      },
+      extinguish: () => {
+        playFilteredNoise("bandpass", 1400, 0.45, 0.2);
+      },
+      plateDrop: () => {
+        playTone(520, "sine", 0.09, 0.11, 0, 620);
+      },
+      serveBell: () => {
+        playTone(1046.5, "sine", 0.45, 0.18, 0);
+        playTone(1318.5, "sine", 0.55, 0.15, 0.1);
+      }
+    };
+  })();
+
+  /* ==========================================================================
+     PART 3: CORE SIMULATION & RENDERING ENGINE
      ========================================================================== */
   (function () {
     "use strict";
@@ -2445,17 +2746,15 @@
     const ctx = canvas.getContext("2d");
 
     const orderBadgeEl = document.getElementById("order-badge");
-    const recipeTitleEl = document.getElementById("recipe-title");
-    const recipeStepsEl = document.getElementById("recipe-steps");
-    const changeRecipeBtn = document.getElementById("btn-change-recipe");
-    const activeTicketPill = document.getElementById("active-ticket-pill");
-    const ticketCapColorEl = document.getElementById("ticket-cap-color");
-    const ticketDishIconsEl = document.getElementById("ticket-dish-icons");
+    const openTicketBtn = document.getElementById("btn-open-ticket");
+    const closeTicketBtn = document.getElementById("btn-close-ticket");
+    const soundToggleBtn = document.getElementById("btn-toggle-sound");
+    const ticketModalHeadingEl = document.getElementById("ticket-modal-heading");
+    const ticketModalSubEl = document.getElementById("ticket-modal-sub");
 
+    const timerPillEl = document.getElementById("timer-pill");
     const timerEl = document.getElementById("shift-timer");
-    const timerFillEl = document.getElementById("timer-meter-fill");
     const safetyTextEl = document.getElementById("safety-score-text");
-    const safetyFillEl = document.getElementById("safety-meter-fill");
     const toastEl = document.getElementById("feedback-toast");
     const interactPromptEl = document.getElementById("interact-prompt");
     const interactTextEl = document.getElementById("interact-text");
@@ -2577,10 +2876,13 @@
       orderCount: 0,
       completedOrders: 0,
       safetyScore: 100,
-      timeRemaining: 120,
+      firstAidUsedThisOrder: false,
+      timeRemaining: 135,
       overtimeSeconds: 0,
       handsClean: true,
       hasOvenMitts: false,
+      hasExtinguisher: false,
+      stoveOnFire: false,
       clawGripActive: false,
       basket: [],
       platedItems: [],
@@ -2596,7 +2898,8 @@
         scrubBuffer: 0,
         activePointerId: null,
         lastClientX: 0,
-        lastClientY: 0
+        lastClientY: 0,
+        lastScrubSoundTime: 0
       },
       prepState: {
         activeUid: null,
@@ -2607,11 +2910,13 @@
       },
       stoveState: {
         selectedTool: "hand",
+        selectedFoodUid: null,
+        lastSizzleTime: 0,
         burners: [
-          { id: 0, label: "Front Left", on: false, itemUid: null, cookware: null },
-          { id: 1, label: "Front Right", on: false, itemUid: null, cookware: null },
-          { id: 2, label: "Back Left", on: false, itemUid: null, cookware: null },
-          { id: 3, label: "Back Right", on: false, itemUid: null, cookware: null }
+          { id: 0, label: "Front Left", on: false, cookware: null, itemUid: null, onFire: false },
+          { id: 1, label: "Front Right", on: false, cookware: null, itemUid: null, onFire: false },
+          { id: 2, label: "Back Left", on: false, cookware: null, itemUid: null, onFire: false },
+          { id: 3, label: "Back Right", on: false, cookware: null, itemUid: null, onFire: false }
         ]
       },
       chef: {
@@ -2629,6 +2934,23 @@
       lastTimestamp: 0
     };
 
+    // Managed pointer listeners for Sink dragging so they are cleanly removed on modal close
+    let activeSinkMoveHandler = null;
+    let activeSinkUpHandler = null;
+
+    function detachSinkListeners() {
+      if (activeSinkMoveHandler) {
+        window.removeEventListener("pointermove", activeSinkMoveHandler);
+        activeSinkMoveHandler = null;
+      }
+      if (activeSinkUpHandler) {
+        window.removeEventListener("pointerup", activeSinkUpHandler);
+        window.removeEventListener("pointercancel", activeSinkUpHandler);
+        activeSinkUpHandler = null;
+      }
+      state.sinkState.activePointerId = null;
+    }
+
     function formatSeconds(sec) {
       const absSec = Math.max(0, Math.ceil(sec));
       const m = Math.floor(absSec / 60);
@@ -2642,11 +2964,12 @@
       if (state.toastTimeout) clearTimeout(state.toastTimeout);
       state.toastTimeout = setTimeout(() => {
         toastEl.classList.add("hidden");
-      }, 3600);
+      }, 3800);
     }
 
     function deductSafety(points, reason) {
       state.safetyScore = Math.max(0, state.safetyScore - points);
+      SoundFX.penalty();
       showToast(`⚠️ -${points}% Safety: ${reason}`);
       updateHUD();
     }
@@ -2665,7 +2988,7 @@
       }
 
       const ingredients = ingIds.map((id) => INGREDIENTS[id]);
-      const extraTime = ingredients.reduce((sum, ing) => sum + (ing.needsCook ? 10 : 5), 0);
+      const extraTime = ingredients.reduce((sum, ing) => sum + (ing.needsCook ? 15 : 5), 0);
       const recommendedTime = base.baseTime + extraTime;
 
       const steps = ["1. Gather ingredients at Fridge & Pantry"];
@@ -2678,7 +3001,7 @@
         steps.push("3. Chop items safely at Prep Counter (Claw Grip)");
       }
       if (ingredients.some((i) => i.needsCook)) {
-        steps.push("4. Cook items on 4-Burner Stove & Oven");
+        steps.push("4. Cook on Stove: Mitts ON → Flip/Stir in Green → Mitts OFF");
       }
       steps.push("5. Arrange dish to match card at Plating Window");
 
@@ -2707,9 +3030,23 @@
       }
 
       const nextNum = Math.min(state.totalShiftOrders, state.completedOrders + 1);
+      const isAlreadyActive = Boolean(state.activeRecipe);
+
       const kickerEl = document.getElementById("shift-progress-kicker");
       if (kickerEl) {
         kickerEl.textContent = `SHIFT ORDER ${nextNum} OF ${state.totalShiftOrders}`;
+      }
+
+      if (ticketModalHeadingEl) {
+        ticketModalHeadingEl.textContent = isAlreadyActive ? "Active Order Ticket" : "Incoming Order Ticket";
+      }
+      if (ticketModalSubEl) {
+        ticketModalSubEl.textContent = isAlreadyActive
+          ? "Review your ingredients and prep steps, then close anytime to return to cooking."
+          : "Complete 5 randomly generated orders to finish your kitchen shift!";
+      }
+      if (closeTicketBtn) {
+        closeTicketBtn.classList.toggle("hidden", !isAlreadyActive);
       }
 
       const ticket = state.currentTicket;
@@ -2719,6 +3056,7 @@
       card.className = `ticket-card ${ticket.customerNote ? "special-ticket" : ""}`;
       const iconsStr = ticket.ingredients.map((i) => i.icon).join(" ");
       const ingListStr = ticket.ingredients.map((i) => i.name).join(" • ");
+      const stepsListHTML = ticket.steps.map((step) => `<li>${step}</li>`).join("");
 
       card.innerHTML = `
         <div class="ticket-top">
@@ -2735,19 +3073,28 @@
         }
         <div class="ticket-icons">${iconsStr}</div>
         <div class="ticket-ing-list">${ingListStr}</div>
+        <div class="ticket-checklist-box">
+          <ul>${stepsListHTML}</ul>
+        </div>
         <button type="button" class="start-ticket-btn">
-          Start Order ${nextNum} of ${state.totalShiftOrders}
+          ${isAlreadyActive ? "✓ Back to Kitchen" : `Start Order ${nextNum} of ${state.totalShiftOrders}`}
         </button>
       `;
       card.querySelector(".start-ticket-btn").addEventListener("click", () => {
-        selectRecipe(ticket);
+        if (isAlreadyActive) {
+          recipePickerOverlay.classList.add("hidden");
+        } else {
+          selectRecipe(ticket);
+        }
       });
       recipeCardsGrid.appendChild(card);
     }
 
     function selectRecipe(ticket) {
+      SoundFX.stopAllLoops();
       state.activeRecipe = ticket;
       state.orderCount = state.completedOrders + 1;
+      state.firstAidUsedThisOrder = false;
       state.timeRemaining = ticket.recommendedTime;
       state.overtimeSeconds = 0;
       state.basket = [];
@@ -2755,6 +3102,7 @@
       state.platedCoords = {};
       state.handsClean = true;
       state.clawGripActive = false;
+      state.stoveOnFire = false;
 
       const layout = PLATING_LAYOUTS[Math.floor(Math.random() * PLATING_LAYOUTS.length)];
       state.targetLayout = layout;
@@ -2774,7 +3122,8 @@
         scrubBuffer: 0,
         activePointerId: null,
         lastClientX: 0,
-        lastClientY: 0
+        lastClientY: 0,
+        lastScrubSoundTime: 0
       };
       state.prepState = {
         activeUid: null,
@@ -2785,34 +3134,19 @@
       };
       state.stoveState = {
         selectedTool: "hand",
+        selectedFoodUid: null,
+        lastSizzleTime: 0,
         burners: [
-          { id: 0, label: "Front Left", on: false, itemUid: null, cookware: null },
-          { id: 1, label: "Front Right", on: false, itemUid: null, cookware: null },
-          { id: 2, label: "Back Left", on: false, itemUid: null, cookware: null },
-          { id: 3, label: "Back Right", on: false, itemUid: null, cookware: null }
+          { id: 0, label: "Front Left", on: false, cookware: null, itemUid: null, onFire: false },
+          { id: 1, label: "Front Right", on: false, cookware: null, itemUid: null, onFire: false },
+          { id: 2, label: "Back Left", on: false, cookware: null, itemUid: null, onFire: false },
+          { id: 3, label: "Back Right", on: false, cookware: null, itemUid: null, onFire: false }
         ]
       };
       state.chef.x = 480;
       state.chef.y = 315;
 
-      orderBadgeEl.textContent = `ORDER ${state.orderCount}/${state.totalShiftOrders}`;
-      recipeTitleEl.textContent = ticket.name;
-      if (ticketDishIconsEl) {
-        ticketDishIconsEl.textContent = ticket.ingredients.map((i) => i.icon).join(" ");
-      }
-      if (ticketCapColorEl) {
-        ticketCapColorEl.style.backgroundColor = ticket.customerNote ? "#d97706" : "#dc2626";
-      }
-
-      const listHTML = [];
-      if (ticket.customerNote) {
-        listHTML.push(`<li class="step-item swap-alert">📝 ${ticket.customerNote}</li>`);
-      }
-      ticket.steps.forEach((step, idx) => {
-        listHTML.push(`<li class="step-item ${idx === 0 ? "active" : ""}">${step}</li>`);
-      });
-      recipeStepsEl.innerHTML = listHTML.join("");
-
+      SoundFX.pickup();
       recipePickerOverlay.classList.add("hidden");
       updateHUD();
       showToast(`Order ${state.orderCount} of ${state.totalShiftOrders}: ${ticket.name}!`);
@@ -2820,31 +3154,23 @@
 
     function updateHUD() {
       safetyTextEl.textContent = `${state.safetyScore}%`;
-      if (safetyFillEl) {
-        safetyFillEl.style.width = `${Math.max(0, Math.min(100, state.safetyScore))}%`;
-        safetyFillEl.style.background =
-          state.safetyScore >= 80 ? "#2563eb" : state.safetyScore >= 60 ? "#d97706" : "#dc2626";
+
+      if (orderBadgeEl) {
+        const currentOrderNum = state.activeRecipe
+          ? state.orderCount
+          : Math.min(state.totalShiftOrders, state.completedOrders + 1);
+        orderBadgeEl.textContent = `Order ${currentOrderNum}/${state.totalShiftOrders}`;
       }
 
       if (!state.activeRecipe) {
         timerEl.textContent = "--:--";
-        timerEl.classList.remove("overtime");
-        if (timerFillEl) timerFillEl.style.width = "100%";
+        if (timerPillEl) timerPillEl.classList.remove("overtime");
       } else if (state.timeRemaining > 0) {
         timerEl.textContent = formatSeconds(state.timeRemaining);
-        timerEl.classList.remove("overtime");
-        if (timerFillEl) {
-          const pct = Math.max(5, Math.min(100, (state.timeRemaining / state.activeRecipe.recommendedTime) * 100));
-          timerFillEl.style.width = `${pct}%`;
-          timerFillEl.style.background = pct > 35 ? "#65a30d" : "#d97706";
-        }
+        if (timerPillEl) timerPillEl.classList.remove("overtime");
       } else {
         timerEl.textContent = `+${formatSeconds(state.overtimeSeconds)}`;
-        timerEl.classList.add("overtime");
-        if (timerFillEl) {
-          timerFillEl.style.width = "100%";
-          timerFillEl.style.background = "#dc2626";
-        }
+        if (timerPillEl) timerPillEl.classList.add("overtime");
       }
 
       if (state.handsClean) {
@@ -2861,11 +3187,14 @@
         heldNameEl.textContent = `${state.basket.length}/3 Items`;
       }
 
-      if (state.hasOvenMitts) {
-        ppeIconEl.textContent = "🧤";
-        ppeNameEl.textContent = "Mitts On";
-      } else {
+      if (state.hasExtinguisher) {
         ppeIconEl.textContent = "🧯";
+        ppeNameEl.textContent = "Extinguisher Ready";
+      } else if (state.hasOvenMitts) {
+        ppeIconEl.textContent = "🧤";
+        ppeNameEl.textContent = "Mitts ON";
+      } else {
+        ppeIconEl.textContent = "🖐️";
         ppeNameEl.textContent = "No Mitts";
       }
     }
@@ -2875,6 +3204,7 @@
         showToast("Accept your incoming order ticket first!");
         return;
       }
+      detachSinkListeners();
       state.activeModal = station.id;
       stationModalTitle.textContent = `${station.name} — ${state.activeRecipe.name}`;
       stationOverlay.classList.remove("hidden");
@@ -2882,13 +3212,16 @@
     }
 
     function closeStationModal() {
+      detachSinkListeners();
       state.activeModal = null;
-      state.sinkState.activePointerId = null;
       stationOverlay.classList.add("hidden");
       stationModalBody.innerHTML = "";
     }
 
     function renderStationContent(stationId) {
+      if (stationId !== "sink") {
+        detachSinkListeners();
+      }
       if (stationId === "fridge_pantry") {
         renderFridgePantry();
       } else if (stationId === "sink") {
@@ -2910,6 +3243,16 @@
       const pantryItems = allItems.filter((i) => i.storage === "pantry");
       const fridgeMainItems = allItems.filter((i) => i.storage === "fridge" && i.shelf !== "door");
       const fridgeDoorItems = allItems.filter((i) => i.storage === "fridge" && i.shelf === "door");
+
+      if (state.stoveOnFire) {
+        stationModalBody.innerHTML = `
+          <div class="prep-guide-banner danger">
+            🔥 <strong>STOVE FIRE EMERGENCY!</strong> Put out the fire at the Safety Station &amp; Stove before grabbing new ingredients!
+          </div>
+          <p class="mg-subtitle">1. Visit the <strong>Safety Station</strong> to grab the Fire Extinguisher.<br/>2. Extinguish the fire on the <strong>Stove &amp; Oven</strong> and discard the burnt food.</p>
+        `;
+        return;
+      }
 
       const buildIllustratedSlot = (item, slotStyleClass) => {
         const alreadyInBasket = state.basket.some((b) => b.id === item.id);
@@ -2996,6 +3339,7 @@
           const isNeeded = recipe.ingredients.some((req) => req.id === ing.id);
 
           if (!isNeeded) {
+            SoundFX.penalty();
             showToast(`❌ ${ing.name} isn't on this order ticket!`);
             return;
           }
@@ -3006,6 +3350,7 @@
 
           if (ing.isRawMeat) {
             state.handsClean = false;
+            SoundFX.pickup();
             showToast("⚠️ Raw protein touched! Wash hands at the Sink before handling produce.");
           } else if (ing.needsWash && !state.handsClean) {
             deductSafety(
@@ -3013,6 +3358,7 @@
               "Cross-contamination! Touched fresh produce with raw-meat hands."
             );
           } else {
+            SoundFX.pickup();
             showToast(`Picked ${ing.name}!`);
           }
 
@@ -3026,7 +3372,9 @@
             cutsRequired: ing.needsChop ? 4 : 0,
             sloppyCuts: 0,
             cooked: !ing.needsCook,
+            cookStage: 1,
             cookProgress: 0,
+            greenChimed: false,
             flipped: false,
             stirred: false,
             burnt: false
@@ -3039,6 +3387,7 @@
     }
 
     function renderSinkMinigame() {
+      detachSinkListeners();
       const sink = state.sinkState;
       const washableItems = state.basket.filter((i) => i.needsWash);
 
@@ -3180,6 +3529,8 @@
       if (tapBtn) {
         tapBtn.addEventListener("click", () => {
           sink.waterOn = !sink.waterOn;
+          SoundFX.waterToggle(sink.waterOn);
+          SoundFX.setSinkRunning(sink.waterOn);
           if (sink.waterOn && !state.handsClean && sink.selectedTarget === "hands") {
             sink.handsCleanProgress = Math.min(sink.handsCleanProgress, 20);
           }
@@ -3224,12 +3575,19 @@
           const underStream = Math.abs(newX - 50) <= 26;
           if (!underStream || dist < 1) return;
 
+          const nowMs = performance.now();
+          if (nowMs - sink.lastScrubSoundTime > 140) {
+            sink.lastScrubSoundTime = nowMs;
+            SoundFX.scrub();
+          }
+
           const gain = dist * 0.24;
           if (sink.selectedTarget === "hands") {
             if (sink.handsCleanProgress < 100) {
               sink.handsCleanProgress = Math.min(100, sink.handsCleanProgress + gain);
               if (sink.handsCleanProgress >= 100) {
                 state.handsClean = true;
+                SoundFX.greenReady();
                 updateHUD();
                 showToast("🧼 Hands scrubbed & rinsed clean!");
                 renderSinkMinigame();
@@ -3240,6 +3598,7 @@
             activeItem.washProgress = Math.min(100, activeItem.washProgress + gain);
             if (activeItem.washProgress >= 100) {
               activeItem.washed = true;
+              SoundFX.greenReady();
               showToast(`💧 ${activeItem.name} washed & rinsed clean!`);
               renderSinkMinigame();
               return;
@@ -3252,6 +3611,21 @@
           if (fillEl) fillEl.style.width = `${pctNow}%`;
           if (tagEl && pctNow < 100) tagEl.textContent = `↔ Drag to Scrub (${pctNow}%)`;
         };
+
+        activeSinkMoveHandler = (e) => {
+          if (state.activeModal !== "sink" || sink.activePointerId !== e.pointerId) return;
+          handleScrubMove(e.clientX, e.clientY);
+        };
+
+        activeSinkUpHandler = (e) => {
+          if (sink.activePointerId === e.pointerId) {
+            sink.activePointerId = null;
+          }
+        };
+
+        window.addEventListener("pointermove", activeSinkMoveHandler);
+        window.addEventListener("pointerup", activeSinkUpHandler);
+        window.addEventListener("pointercancel", activeSinkUpHandler);
 
         dragTarget.addEventListener("pointerdown", (e) => {
           e.preventDefault();
@@ -3267,17 +3641,6 @@
             showToast("🚰 Turn the Faucet Tap ON first so water can rinse!");
           }
         });
-
-        window.onpointermove = (e) => {
-          if (state.activeModal !== "sink" || sink.activePointerId !== e.pointerId) return;
-          handleScrubMove(e.clientX, e.clientY);
-        };
-
-        window.onpointerup = (e) => {
-          if (sink.activePointerId === e.pointerId) {
-            sink.activePointerId = null;
-          }
-        };
       }
     }
 
@@ -3297,7 +3660,7 @@
       }
 
       const activeItem = choppables.find((i) => i.uid === state.prepState.activeUid);
-      const cutPositions = [38, 47, 56, 65];
+      const cutPositions = PREP_CUT_POSITIONS[activeItem.id] || PREP_CUT_POSITIONS.default;
       const cutsDone = activeItem.cutsDone || 0;
       const cutsReq = activeItem.cutsRequired || 4;
       const isItemDone = activeItem.chopped;
@@ -3405,6 +3768,7 @@
 
       document.getElementById("btn-toggle-claw").addEventListener("click", () => {
         state.clawGripActive = !state.clawGripActive;
+        SoundFX.pickup();
         renderPrepMinigame();
       });
 
@@ -3466,9 +3830,11 @@
           const errorDist = Math.abs(knifeX - targetX);
 
           if (errorDist <= 6.5) {
+            SoundFX.chop();
             activeItem.cutsDone += 1;
             if (activeItem.cutsDone >= cutsReq) {
               activeItem.chopped = true;
+              SoundFX.greenReady();
               showToast(`🔪 ${activeItem.name} sliced cleanly with safe Claw Grip!`);
             } else {
               showToast(`✂️ Clean cut #${activeItem.cutsDone} of ${cutsReq}!`);
@@ -3486,6 +3852,78 @@
       }
     }
 
+    // Helper: builds the live status text & CSS class for a burner item without rebuilding the DOM
+    function getBurnerAlertMeta(burner, item, selectedTool) {
+      const pct = item ? Math.min(100, Math.round(item.cookProgress)) : 0;
+      const isPot = burner.cookware === "pot";
+
+      if (burner.onFire) {
+        return { cls: "fire", text: "🔥 ON FIRE! Use Extinguisher!" };
+      }
+      if (!item) {
+        return { cls: "", text: "" };
+      }
+      if (item.burnt) {
+        return { cls: "fire", text: "💀 BURNT! Burner OFF → Discard" };
+      }
+
+      const inGreen = pct >= 72 && pct <= 88;
+      if (item.cookStage === 1) {
+        if (inGreen) {
+          return isPot
+            ? { cls: "flip", text: "🟢 GREEN! Click w/ Spoon to Stir!" }
+            : { cls: "flip", text: "🟢 GREEN! Click w/ Spatula to Flip!" };
+        }
+        if (burner.on) {
+          return { cls: "cooking", text: `🔥 Side 1 Cooking (${pct}%)` };
+        }
+        return { cls: "off", text: `❄️ Side 1 Paused (${pct}%)` };
+      } else {
+        if (inGreen || item.cooked) {
+          if (selectedTool !== "hand") {
+            return { cls: "ready", text: "🟢 DONE! Put utensil down (🖐️)" };
+          }
+          if (burner.on) {
+            return { cls: "ready", text: "🟢 DONE! Turn Burner OFF first" };
+          }
+          return { cls: "ready", text: "✅ Ready! Click w/ 🖐️ to remove" };
+        }
+        if (burner.on) {
+          return { cls: "cooking", text: `🔥 Side 2 Cooking (${pct}%)` };
+        }
+        return { cls: "off", text: `❄️ Side 2 Paused (${pct}%)` };
+      }
+    }
+
+    // Smoothly updates the cooking progress bar and alert badge in-place so clicks are never interrupted
+    function syncStoveLiveBars() {
+      if (state.activeModal !== "stove") return;
+      const stove = state.stoveState;
+      const cookables = state.basket.filter((i) => i.needsCook);
+
+      stove.burners.forEach((burner) => {
+        const cell = stationModalBody.querySelector(`.burner-cell[data-burner-id="${burner.id}"]`);
+        if (!cell) return;
+        const item = burner.itemUid ? cookables.find((i) => i.uid === burner.itemUid) : null;
+        if (!item) return;
+
+        const pct = Math.min(100, Math.round(item.cookProgress));
+        const fillEl = cell.querySelector(".cook-bar-fill");
+        if (fillEl) {
+          fillEl.style.width = `${pct}%`;
+          fillEl.classList.toggle("in-green", pct >= 72 && pct <= 88);
+          fillEl.classList.toggle("in-red", pct > 88);
+        }
+
+        const alertEl = cell.querySelector(".burner-alert");
+        if (alertEl) {
+          const meta = getBurnerAlertMeta(burner, item, stove.selectedTool);
+          alertEl.className = `burner-alert ${meta.cls}`;
+          alertEl.textContent = meta.text;
+        }
+      });
+    }
+
     function renderStoveMinigame() {
       const stove = state.stoveState;
       const cookables = state.basket.filter((i) => i.needsCook);
@@ -3495,15 +3933,48 @@
         return;
       }
 
-      const toolsHTML = [
-        { id: "hand", icon: "🖐️", label: "Place / Remove", sub: "Put pot/pan on burner" },
-        { id: "spatula", icon: "🍳", label: "Spatula", sub: "Flip seared meats/eggs" },
-        { id: "spoon", icon: "🥄", label: "Wooden Spoon", sub: "Stir boiled/sauteed food" }
-      ]
+      const onBurnerUids = new Set(stove.burners.map((b) => b.itemUid).filter(Boolean));
+      const waitingItems = cookables.filter((i) => !onBurnerUids.has(i.uid));
+
+      if (!stove.selectedFoodUid || !waitingItems.some((i) => i.uid === stove.selectedFoodUid)) {
+        const nextReady = waitingItems.find((i) => !i.cooked && !i.burnt) || waitingItems[0];
+        stove.selectedFoodUid = nextReady ? nextReady.uid : null;
+      }
+
+      const anyFire = stove.burners.some((b) => b.onFire) || state.stoveOnFire;
+
+      let guideHTML = "";
+      if (anyFire) {
+        if (state.hasExtinguisher) {
+          guideHTML = `<div class="prep-guide-banner danger">🧯 <strong>Extinguisher Ready!</strong> Click the burning burner below to put out the stove fire!</div>`;
+        } else {
+          guideHTML = `<div class="prep-guide-banner danger">🔥 <strong>GREASE / STOVE FIRE!</strong> Go to the <strong>Safety Station</strong> immediately to grab the Fire Extinguisher!</div>`;
+        }
+      } else if (!state.hasOvenMitts && stove.burners.some((b) => b.on)) {
+        guideHTML = `<div class="prep-guide-banner unsafe">⚠️ <strong>Safety Step:</strong> Put your <strong>Oven Mitts ON</strong> before stirring, flipping, or handling hot pots/pans!</div>`;
+      } else if (
+        stove.burners.every((b) => !b.on && !b.itemUid) &&
+        cookables.every((i) => i.cooked) &&
+        state.hasOvenMitts
+      ) {
+        guideHTML = `<div class="prep-guide-banner unsafe">🧤 <strong>Final Step:</strong> Food is safely off the stove and burners are OFF — take your <strong>Oven Mitts OFF</strong>!</div>`;
+      } else {
+        guideHTML = `<div class="prep-guide-banner safe">👨‍🍳 <strong>Workflow:</strong> Place Pot/Pan → Add Food → Burner ON &amp; Mitts ON → Select Spoon/Spatula &amp; Click Burner in <strong>GREEN</strong> → Utensil Down → Burner OFF → Remove Food</div>`;
+      }
+
+      const rackTools = [
+        { id: "pot", svg: STOVE_TOOL_SVG.pot, label: "Stock Pot", sub: "Boil / Simmer" },
+        { id: "pan", svg: STOVE_TOOL_SVG.pan, label: "Skillet Pan", sub: "Sear / Saute" },
+        { id: "spoon", svg: STOVE_TOOL_SVG.spoon, label: "Wooden Spoon", sub: "Stir Pot in Green" },
+        { id: "spatula", svg: STOVE_TOOL_SVG.spatula, label: "Spatula", sub: "Flip Pan in Green" },
+        { id: "hand", svg: STOVE_TOOL_SVG.hand, label: "Hand / Mitts", sub: "Food & Utensil Down" }
+      ];
+
+      const toolsHTML = rackTools
         .map(
           (t) => `
           <button type="button" class="stove-tool-btn ${stove.selectedTool === t.id ? "equipped" : ""}" data-tool="${t.id}">
-            <span class="tool-emoji">${t.icon}</span>
+            <div class="tool-svg-box">${t.svg}</div>
             <span class="tool-label">${t.label}</span>
             <span class="tool-sub">${t.sub}</span>
           </button>
@@ -3515,45 +3986,38 @@
         .map((burner) => {
           const item = burner.itemUid ? cookables.find((i) => i.uid === burner.itemUid) : null;
           const pct = item ? Math.min(100, Math.round(item.cookProgress)) : 0;
-          const isBoil = item && item.cookMode === "boil";
+          const isPot = burner.cookware === "pot";
 
-          const cookwareSVG = !item
-            ? ""
-            : isBoil
-            ? `
+          let cookwareSVG = "";
+          if (burner.cookware === "pot") {
+            cookwareSVG = `
               <svg viewBox="0 0 110 80" class="cookware-svg">
-                <ellipse cx="55" cy="54" rx="34" ry="14" fill="#475569" stroke="#1e293b" stroke-width="2"/>
-                <rect x="21" y="26" width="68" height="28" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
-                <ellipse cx="55" cy="26" rx="34" ry="13" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+                <ellipse cx="55" cy="54" rx="34" ry="14" fill="${item && item.burnt ? "#1e293b" : "#475569"}" stroke="#0f172a" stroke-width="2"/>
+                <rect x="21" y="26" width="68" height="28" fill="${item && item.burnt ? "#334155" : "#64748b"}" stroke="#0f172a" stroke-width="2"/>
+                <ellipse cx="55" cy="26" rx="34" ry="13" fill="${item && item.burnt ? "#0f172a" : "#38bdf8"}" stroke="#0284c7" stroke-width="2"/>
                 <rect x="8" y="34" width="13" height="6" rx="3" fill="#1e293b"/>
                 <rect x="89" y="34" width="13" height="6" rx="3" fill="#1e293b"/>
               </svg>
-            `
-            : `
+            `;
+          } else if (burner.cookware === "pan") {
+            cookwareSVG = `
               <svg viewBox="0 0 120 80" class="cookware-svg">
                 <rect x="82" y="36" width="32" height="7" rx="3.5" fill="#1e293b"/>
-                <ellipse cx="48" cy="44" rx="38" ry="22" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
-                <ellipse cx="48" cy="42" rx="31" ry="17" fill="#475569"/>
+                <ellipse cx="48" cy="44" rx="38" ry="22" fill="${item && item.burnt ? "#1e293b" : "#334155"}" stroke="#0f172a" stroke-width="2.5"/>
+                <ellipse cx="48" cy="42" rx="31" ry="17" fill="${item && item.burnt ? "#0f172a" : "#475569"}"/>
               </svg>
             `;
-
-          let statusBadge = "";
-          if (item) {
-            if (item.cooked) {
-              statusBadge = `<span class="burner-alert ready">✅ Done! Click w/ 🖐️ to plate</span>`;
-            } else if (!isBoil && pct >= 45 && !item.flipped) {
-              statusBadge = `<span class="burner-alert flip">🍳 Flip w/ Spatula!</span>`;
-            } else if (isBoil && pct >= 45 && !item.stirred) {
-              statusBadge = `<span class="burner-alert stir">🥄 Stir w/ Spoon!</span>`;
-            } else if (burner.on) {
-              statusBadge = `<span class="burner-alert cooking">🔥 Cooking ${pct}%</span>`;
-            } else {
-              statusBadge = `<span class="burner-alert off">❄️ Burner OFF (${pct}%)</span>`;
-            }
           }
 
+          const alertMeta = getBurnerAlertMeta(burner, item, stove.selectedTool);
+          const statusBadge = alertMeta.text
+            ? `<span class="burner-alert ${alertMeta.cls}">${alertMeta.text}</span>`
+            : "";
+
+          const barClass = pct > 88 ? "in-red" : pct >= 72 ? "in-green" : "";
+
           return `
-            <div class="burner-cell ${burner.on ? "lit" : ""}" data-burner-id="${burner.id}">
+            <div class="burner-cell ${burner.on ? "lit" : ""} ${burner.onFire ? "on-fire" : ""}" data-burner-id="${burner.id}">
               <div class="burner-cell-header">
                 <span class="burner-pos-name">${burner.label}</span>
                 <button type="button" class="burner-knob-btn ${burner.on ? "on" : "off"}" data-knob-id="${burner.id}">
@@ -3564,25 +4028,33 @@
 
               <div class="burner-coil-ring ${burner.on ? "glowing" : ""}">
                 ${
-                  item
+                  burner.cookware
                     ? `<div class="placed-cookware">
                         ${cookwareSVG}
-                        <span style="position:absolute; font-size:1.45rem;">${item.icon}</span>
+                        ${
+                          item
+                            ? `<span style="position:absolute; font-size:1.35rem;">${item.burnt ? "💨" : item.icon}</span>`
+                            : `<span style="position:absolute; font-size:0.62rem; font-weight:900; color:#f8fafc; background:rgba(15,23,42,0.75); padding:2px 5px; border-radius:6px;">Empty ${isPot ? "Pot" : "Pan"}</span>`
+                        }
+                        ${burner.onFire ? `<span style="position:absolute; top:-6px; font-size:1.75rem;">🔥</span>` : ""}
                        </div>`
-                    : `<span class="empty-coil-hint">Click to place cookware</span>`
+                    : `<span class="empty-coil-hint">Select Pot or Pan above</span>`
                 }
               </div>
 
               ${
                 item
                   ? `
-                    <div class="burner-item-title">${item.name}</div>
-                    <div class="cook-bar-track" style="margin:4px 0;">
-                      <div class="cook-safe-zone"></div>
-                      <div class="cook-bar-fill ${pct >= 75 ? "in-zone" : ""}" style="width:${pct}%;"></div>
+                    <div class="burner-item-title">${item.name} (Stage ${item.cookStage}/2)</div>
+                    <div class="cook-bar-track" style="margin:2px 0;">
+                      <div class="cook-safe-zone" title="Green Done Zone"></div>
+                      <div class="cook-burn-zone" title="Red Burn Zone"></div>
+                      <div class="cook-bar-fill ${barClass}" style="width:${pct}%;"></div>
                     </div>
                     ${statusBadge}
                   `
+                  : burner.cookware
+                  ? `<div class="burner-empty-sub">Select <strong>Hand / Mitts</strong> &amp; click to add food</div>`
                   : `<div class="burner-empty-sub">Empty Burner</div>`
               }
             </div>
@@ -3590,29 +4062,42 @@
         })
         .join("");
 
-      const onBurnerUids = new Set(stove.burners.map((b) => b.itemUid).filter(Boolean));
-      const waitingItems = cookables.filter((i) => !onBurnerUids.has(i.uid));
       const waitingHTML = waitingItems
-        .map(
-          (i) => `
-          <span class="sink-pill-badge" style="font-size:0.8rem; padding:4px 10px;">
-            ${i.icon} ${i.name} (${i.cooked ? "✅ Cooked" : i.cookMode === "boil" ? "Needs Pot" : "Needs Skillet"})
-          </span>
-        `
-        )
+        .map((i) => {
+          const isSel = i.uid === stove.selectedFoodUid;
+          const badge = i.burnt
+            ? "💀 Burnt (Click to Discard)"
+            : i.cooked
+            ? "✅ Cooked"
+            : i.cookMode === "boil"
+            ? "Needs Pot"
+            : "Needs Pan";
+          return `
+            <button type="button" class="waiting-food-chip ${isSel ? "selected" : ""} ${i.burnt ? "burnt" : ""}" data-wait-uid="${i.uid}">
+              <span>${i.icon} ${i.name}</span>
+              <span style="font-size:0.68rem; opacity:0.85;">(${badge})</span>
+            </button>
+          `;
+        })
         .join("");
 
       stationModalBody.innerHTML = `
-        <div class="prep-guide-banner ${state.hasOvenMitts ? "safe" : "unsafe"}">
-          ${
-            state.hasOvenMitts
-              ? "🧤 <strong>Oven Mitts Equipped:</strong> Safe to handle hot skillets and boiling pots!"
-              : "⚠️ <strong>No Oven Mitts:</strong> Grab Oven Mitts at the Safety Station before handling hot cookware!"
-          }
+        <div class="stove-safety-bar">
+          <button type="button" id="btn-stove-mitts" class="mitts-toggle-pill ${state.hasOvenMitts ? "on" : "off"}">
+            <span>🧤 Oven Mitts: <strong>${state.hasOvenMitts ? "ON (Protected)" : "OFF (Bare Hands)"}</strong></span>
+          </button>
+          <span style="font-size:0.72rem; font-weight:700; color:#475569;">
+            ⏱ ~10s per side • Select Spoon/Spatula &amp; click burner in <strong>GREEN</strong> to Stir/Flip!
+          </span>
         </div>
 
-        <div class="stove-tools-row">
-          ${toolsHTML}
+        ${guideHTML}
+
+        <div class="stove-rack-bar">
+          <div class="rack-rail-line"></div>
+          <div class="stove-tools-row">
+            ${toolsHTML}
+          </div>
         </div>
 
         <div class="four-burner-stovetop">
@@ -3622,18 +4107,61 @@
         </div>
 
         <div class="stove-prep-tray">
-          <div class="shelf-title" style="margin-bottom:6px;">
-            🧺 Ingredients Waiting to Cook (${waitingItems.length})
+          <div class="shelf-title" style="margin-bottom:4px;">
+            🧺 Cookable Ingredients in Basket (${waitingItems.length}) — Click to Select Before Adding to Pot/Pan
           </div>
-          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-            ${waitingHTML || `<span style="font-size:0.8rem; color:#166534; font-weight:700;">All cookable items are on the burners or finished!</span>`}
+          <div style="display:flex; justify-content:center; gap:7px; flex-wrap:wrap;">
+            ${waitingHTML || `<span style="font-size:0.75rem; color:#166534; font-weight:700;">All cookable items are currently on the stove!</span>`}
           </div>
         </div>
       `;
 
+      const mittsBtn = document.getElementById("btn-stove-mitts");
+      if (mittsBtn) {
+        mittsBtn.addEventListener("click", () => {
+          state.hasOvenMitts = !state.hasOvenMitts;
+          SoundFX.pickup();
+          updateHUD();
+          showToast(state.hasOvenMitts ? "🧤 Oven Mitts put ON!" : "🖐️ Oven Mitts taken OFF.");
+          renderStoveMinigame();
+        });
+      }
+
       stationModalBody.querySelectorAll(".stove-tool-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           stove.selectedTool = btn.dataset.tool;
+          SoundFX.pickup();
+          const toolLabels = {
+            pot: "Stock Pot selected — click an empty burner to place it.",
+            pan: "Skillet Pan selected — click an empty burner to place it.",
+            spoon: "Wooden Spoon selected — click the cooking pot in the GREEN zone to stir!",
+            spatula: "Spatula selected — click the cooking pan in the GREEN zone to flip!",
+            hand: "Hand / Mitts selected — click to add or remove food."
+          };
+          showToast(toolLabels[stove.selectedTool] || "");
+          renderStoveMinigame();
+        });
+      });
+
+      stationModalBody.querySelectorAll(".waiting-food-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const uid = btn.dataset.waitUid;
+          const item = cookables.find((i) => i.uid === uid);
+          if (!item) return;
+
+          if (item.burnt) {
+            if (anyFire) {
+              showToast("🔥 Put out the stove fire with the Fire Extinguisher first!");
+              return;
+            }
+            state.basket = state.basket.filter((b) => b.uid !== uid);
+            updateHUD();
+            showToast(`🗑️ Discarded burnt ${item.name}. Grab fresh ingredients at the Fridge & Pantry!`);
+            renderStoveMinigame();
+            return;
+          }
+
+          stove.selectedFoodUid = uid;
           renderStoveMinigame();
         });
       });
@@ -3644,6 +4172,7 @@
           const bId = Number(btn.dataset.knobId);
           const burner = stove.burners[bId];
           burner.on = !burner.on;
+          SoundFX.pickup();
           showToast(burner.on ? `🔥 ${burner.label} burner turned ON!` : `❄️ ${burner.label} burner turned OFF.`);
           renderStoveMinigame();
         });
@@ -3656,111 +4185,260 @@
           const burner = stove.burners[bId];
           const item = burner.itemUid ? cookables.find((i) => i.uid === burner.itemUid) : null;
 
-          if (stove.selectedTool === "hand") {
+          if (burner.onFire) {
+            if (!state.hasExtinguisher) {
+              showToast("🔥 Go to the Safety Station to grab the Fire Extinguisher first!");
+              return;
+            }
+            burner.onFire = false;
+            burner.on = false;
+            state.stoveOnFire = stove.burners.some((b) => b.onFire);
+            state.hasExtinguisher = false;
+            SoundFX.extinguish();
+            updateHUD();
+            showToast("🧯 Stove fire extinguished! Now remove the burnt pot/pan and discard the ruined food.");
+            renderStoveMinigame();
+            return;
+          }
+
+          if (stove.selectedTool === "pot" || stove.selectedTool === "pan") {
+            if (burner.cookware) {
+              showToast(`${burner.label} already has a ${burner.cookware} on it!`);
+              return;
+            }
+            burner.cookware = stove.selectedTool;
+            stove.selectedTool = "hand";
+            SoundFX.pickup();
+            showToast(`Placed ${burner.cookware === "pot" ? "Stock Pot" : "Skillet Pan"} on ${burner.label}.`);
+            renderStoveMinigame();
+            return;
+          }
+
+          if (stove.selectedTool === "spatula" || stove.selectedTool === "spoon") {
             if (!item) {
-              const nextToPlace = waitingItems.find((i) => !i.cooked);
-              if (!nextToPlace) {
-                showToast("All cookable items are already placed or cooked!");
+              showToast("Place food in the cookware first!");
+              return;
+            }
+            if (item.burnt) {
+              showToast("💀 This food is burnt! Put out any fire, turn the burner OFF, and discard it.");
+              return;
+            }
+            if (!state.hasOvenMitts) {
+              deductSafety(
+                SAFETY_RULES.NO_OVEN_MITTS_PENALTY,
+                "Reached over a hot burner without Oven Mitts! Put Oven Mitts ON first."
+              );
+              return;
+            }
+            if (stove.selectedTool === "spatula" && burner.cookware !== "pan") {
+              showToast("Use the Wooden Spoon to stir items in a Stock Pot!");
+              return;
+            }
+            if (stove.selectedTool === "spoon" && burner.cookware !== "pot") {
+              showToast("Use the Spatula to flip items in a Skillet Pan!");
+              return;
+            }
+            if (item.cookStage !== 1) {
+              showToast("Already flipped/stirred! Wait for Stage 2 to reach the GREEN zone.");
+              return;
+            }
+            if (item.cookProgress < 72) {
+              showToast(`Wait until the meter reaches the GREEN zone (${Math.round(item.cookProgress)}% / 72%)!`);
+              return;
+            }
+            if (item.cookProgress > 88) {
+              showToast("Too late—it entered the RED burn zone!");
+              return;
+            }
+
+            item.flipped = burner.cookware === "pan";
+            item.stirred = burner.cookware === "pot";
+            item.cookStage = 2;
+            item.cookProgress = 0;
+            item.greenChimed = false;
+            SoundFX.flipOrStir();
+            showToast(
+              burner.cookware === "pan"
+                ? `🍳 Flipped ${item.name}! Meter reset for Side 2—put the Spatula down when done!`
+                : `🥄 Stirred ${item.name}! Meter reset for Stage 2—put the Spoon down when done!`
+            );
+            renderStoveMinigame();
+            return;
+          }
+
+          if (stove.selectedTool === "hand") {
+            if (!burner.cookware) {
+              showToast("Select the Pot or Pan from the overhead rack first!");
+              return;
+            }
+
+            if (!item) {
+              const targetFood =
+                waitingItems.find((i) => i.uid === stove.selectedFoodUid && !i.cooked && !i.burnt) ||
+                waitingItems.find((i) => !i.cooked && !i.burnt);
+
+              if (!targetFood) {
+                if (burner.on) {
+                  showToast("Turn the burner OFF before removing empty cookware!");
+                  return;
+                }
+                burner.cookware = null;
+                showToast(`Removed empty cookware from ${burner.label}.`);
+                renderStoveMinigame();
                 return;
               }
-              if (nextToPlace.needsChop && !nextToPlace.chopped) {
-                showToast(`🔪 Slice ${nextToPlace.name} at the Prep Counter before cooking!`);
+
+              const requiredWare = targetFood.cookMode === "boil" ? "pot" : "pan";
+              if (burner.cookware !== requiredWare) {
+                showToast(
+                  `${targetFood.name} needs a ${requiredWare === "pot" ? "Stock Pot" : "Skillet Pan"}!`
+                );
                 return;
               }
-              if (nextToPlace.needsWash && !nextToPlace.washed) {
-                nextToPlace.washed = true;
+
+              if (targetFood.needsChop && !targetFood.chopped) {
+                showToast(`🔪 Slice ${targetFood.name} at the Prep Counter before cooking!`);
+                return;
+              }
+              if (targetFood.needsWash && !targetFood.washed) {
+                targetFood.washed = true;
                 deductSafety(
                   SAFETY_RULES.UNWASHED_PRODUCE_PENALTY,
-                  `Placed unwashed ${nextToPlace.name} in cookware!`
+                  `Placed unwashed ${targetFood.name} in cookware!`
                 );
               }
-              burner.itemUid = nextToPlace.uid;
-              burner.cookware = nextToPlace.cookMode === "boil" ? "pot" : "pan";
-              showToast(`Placed ${nextToPlace.name} on ${burner.label}. Turn the burner knob ON!`);
+
+              burner.itemUid = targetFood.uid;
+              SoundFX.pickup();
+              showToast(`Added ${targetFood.name} to the ${burner.cookware}! Turn burner ON & put Oven Mitts ON.`);
               renderStoveMinigame();
-            } else {
-              if (!state.hasOvenMitts && burner.on) {
+              return;
+            }
+
+            if (item.burnt) {
+              if (burner.on) {
+                showToast("Turn the burner OFF before removing the burnt pot/pan!");
+                return;
+              }
+              if (!state.hasOvenMitts) {
                 deductSafety(
                   SAFETY_RULES.NO_OVEN_MITTS_PENALTY,
-                  "Grabbed hot cookware without Oven Mitts! Visit Safety Station."
+                  "Touched hot burnt cookware without Oven Mitts!"
                 );
+                return;
               }
-              if (item.cookProgress >= 75) {
-                item.cooked = true;
-                burner.itemUid = null;
-                burner.cookware = null;
-                burner.on = false;
-                showToast(`✅ ${item.name} cooked to safe temperature and burner turned OFF!`);
-              } else {
-                burner.itemUid = null;
-                burner.cookware = null;
-                showToast(`Removed ${item.name} from ${burner.label} (${Math.round(item.cookProgress)}% cooked).`);
-              }
+              state.basket = state.basket.filter((b) => b.uid !== item.uid);
+              burner.itemUid = null;
+              burner.cookware = null;
+              updateHUD();
+              showToast(`🗑️ Removed burnt ${item.name} & cleaned burner. Grab fresh ingredients at Fridge & Pantry!`);
               renderStoveMinigame();
-            }
-          } else if (stove.selectedTool === "spatula") {
-            if (!item) {
-              showToast("Nothing on this burner to flip!");
               return;
             }
-            if (item.cookMode === "boil") {
-              showToast("Use the Wooden Spoon to stir boiled/simmered pots!");
+
+            if (!state.hasOvenMitts) {
+              deductSafety(
+                SAFETY_RULES.NO_OVEN_MITTS_PENALTY,
+                "Grabbed hot cookware without Oven Mitts! Put Oven Mitts ON first."
+              );
               return;
             }
-            item.flipped = true;
-            showToast(`🍳 Flipped ${item.name} with the Spatula for even searing!`);
-            renderStoveMinigame();
-          } else if (stove.selectedTool === "spoon") {
-            if (!item) {
-              showToast("Nothing on this burner to stir!");
+
+            if (burner.on) {
+              showToast("⚠️ Turn the burner OFF before removing the food from the stove!");
               return;
             }
-            if (item.cookMode !== "boil") {
-              showToast("Use the Spatula to flip seared items in a skillet!");
+
+            if (item.cookStage === 2 && item.cookProgress >= 72 && item.cookProgress <= 88) {
+              item.cooked = true;
+              if (item.cookedName) {
+                item.name = item.cookedName;
+              }
+              burner.itemUid = null;
+              burner.cookware = null;
+              SoundFX.greenReady();
+              showToast(`✅ ${item.name} removed safely! Now take your Oven Mitts OFF.`);
+              renderStoveMinigame();
               return;
             }
-            item.stirred = true;
-            showToast(`🥄 Stirred ${item.name} with the Wooden Spoon!`);
-            renderStoveMinigame();
+
+            showToast(
+              item.cookStage === 1
+                ? "Not done yet! Cook until the GREEN zone, then flip/stir first."
+                : `Cook Side 2 until the meter reaches the GREEN zone (${Math.round(item.cookProgress)}% / 72%)!`
+            );
           }
         });
       });
     }
 
     function renderSafetyStation() {
+      const fireActive = state.stoveOnFire || state.stoveState.burners.some((b) => b.onFire);
+      const firstAidDisabled = state.firstAidUsedThisOrder || state.safetyScore >= 100;
+
       stationModalBody.innerHTML = `
-        <p class="mg-subtitle">Equip protective heat gear or treat minor kitchen cuts/burns.</p>
+        ${
+          fireActive
+            ? `<div class="prep-guide-banner danger">🔥 <strong>ACTIVE STOVE FIRE!</strong> Equip the Fire Extinguisher below and return to the Stove &amp; Oven!</div>`
+            : `<p class="mg-subtitle">Equip protective heat gear, grab the Fire Extinguisher, or treat minor kitchen cuts/burns.</p>`
+        }
         <div class="safety-station-cards">
-          <div class="safety-kit-card">
-            <h3>🧤 Heat-Resistant Oven Mitts</h3>
-            <p class="basin-desc">Prevents burns when removing hot pans from the stove.</p>
-            <button type="button" id="btn-equip-mitts" class="mg-action-btn ${state.hasOvenMitts ? "done" : "warn"}">
-              ${state.hasOvenMitts ? "✅ Mitts Equipped" : "Equip Oven Mitts"}
+          <div class="safety-kit-card ${fireActive ? "emergency" : ""}">
+            <h3>🧯 Class K Fire Extinguisher</h3>
+            <p class="basin-desc">Extinguishes stovetop grease and pan fires so you can safely clear burnt cookware.</p>
+            <button type="button" id="btn-grab-extinguisher" class="mg-action-btn ${state.hasExtinguisher ? "done" : fireActive ? "danger" : "warn"}">
+              ${state.hasExtinguisher ? "✅ Extinguisher Equipped" : fireActive ? "🔥 Grab Fire Extinguisher NOW" : "Equip Fire Extinguisher"}
             </button>
           </div>
           <div class="safety-kit-card">
+            <h3>🧤 Heat-Resistant Oven Mitts</h3>
+            <p class="basin-desc">Prevents burns when stirring, flipping, or removing hot pots and pans from the stove.</p>
+            <button type="button" id="btn-equip-mitts" class="mg-action-btn ${state.hasOvenMitts ? "done" : "warn"}">
+              ${state.hasOvenMitts ? "✅ Mitts ON (Click to Remove)" : "Put Oven Mitts ON"}
+            </button>
+          </div>
+          <div class="safety-kit-card ${state.firstAidUsedThisOrder ? "healed" : ""}">
             <h3>🩹 First-Aid &amp; Sanitizer Kit</h3>
-            <p class="basin-desc">Review safety protocol and restore +10% safety standing (up to 100%).</p>
-            <button type="button" id="btn-first-aid" class="mg-action-btn warn">
-              Use First-Aid Kit
+            <p class="basin-desc">Review safety protocol and restore +10% safety standing (limit once per order).</p>
+            <button type="button" id="btn-first-aid" class="mg-action-btn ${state.firstAidUsedThisOrder ? "done" : "warn"}" ${firstAidDisabled ? "disabled" : ""}>
+              ${state.firstAidUsedThisOrder ? "✅ Used on This Order" : "Use First-Aid Kit (+10%)"}
             </button>
           </div>
         </div>
       `;
 
-      document.getElementById("btn-equip-mitts").addEventListener("click", () => {
-        state.hasOvenMitts = true;
+      document.getElementById("btn-grab-extinguisher").addEventListener("click", () => {
+        state.hasExtinguisher = true;
+        SoundFX.pickup();
         updateHUD();
-        showToast("🧤 Oven Mitts equipped! Your hands are protected at the stove.");
+        showToast("🧯 Fire Extinguisher equipped! Head back to the Stove & Oven to put out the fire.");
+        renderSafetyStation();
+      });
+
+      document.getElementById("btn-equip-mitts").addEventListener("click", () => {
+        state.hasOvenMitts = !state.hasOvenMitts;
+        SoundFX.pickup();
+        updateHUD();
+        showToast(
+          state.hasOvenMitts
+            ? "🧤 Oven Mitts put ON! Your hands are protected at the stove."
+            : "🖐️ Oven Mitts taken OFF."
+        );
         renderSafetyStation();
       });
 
       document.getElementById("btn-first-aid").addEventListener("click", () => {
+        if (state.firstAidUsedThisOrder) {
+          showToast("First-Aid Kit can only be used once per order!");
+          return;
+        }
         if (state.safetyScore >= 100) {
           showToast("Your Safety Score is already at 100%!");
           return;
         }
+        state.firstAidUsedThisOrder = true;
         state.safetyScore = Math.min(100, state.safetyScore + 10);
+        SoundFX.greenReady();
         updateHUD();
         showToast("🩹 First-Aid protocol completed! +10% Safety Score.");
         renderSafetyStation();
@@ -3833,6 +4511,7 @@
         .map((reqIng) => {
           const inBasket = state.basket.find((b) => b.id === reqIng.id);
           const isPlated = state.platedItems.some((p) => p.id === reqIng.id);
+          const displayName = inBasket ? inBasket.name : reqIng.name;
 
           let statusText = "Missing from Basket";
           let readyClass = "not-ready";
@@ -3840,7 +4519,8 @@
             statusText = "✅ On Plate";
             readyClass = "plated";
           } else if (inBasket) {
-            if (inBasket.needsWash && !inBasket.washed) statusText = "⚠️ Unwashed";
+            if (inBasket.burnt) statusText = "💀 Burnt — Discard at Stove";
+            else if (inBasket.needsWash && !inBasket.washed) statusText = "⚠️ Unwashed";
             else if (inBasket.needsChop && !inBasket.chopped) statusText = "⚠️ Unchopped";
             else if (inBasket.needsCook && !inBasket.cooked) statusText = "⚠️ Raw / Uncooked";
             else {
@@ -3853,7 +4533,7 @@
             <div class="dock-food-card ${readyClass}" data-dock-ing-id="${reqIng.id}" draggable="false">
               <div class="dock-art-wrap">${FOOD_ART_SVG[reqIng.artKey] || `<span>${reqIng.icon}</span>`}</div>
               <div class="dock-food-info">
-                <strong>${reqIng.name}</strong>
+                <strong>${displayName}</strong>
                 <span class="dock-food-status">${statusText}</span>
               </div>
             </div>
@@ -3889,19 +4569,19 @@
             </div>
             <div class="plate-accuracy-bar">
               <span>Presentation Match: <strong>${matchPct}%</strong></span>
-              <span style="font-size:0.75rem; color:#64748b;">Drag items on the plate to fine-tune alignment!</span>
+              <span style="font-size:0.72rem; color:#64748b;">Drag items on the plate to fine-tune alignment!</span>
             </div>
           </div>
         </div>
 
         <div class="plating-basket-dock">
-          <div class="shelf-title" style="margin-bottom:6px;">🧺 Prepared Ingredients — Drag onto the Plate Above</div>
+          <div class="shelf-title" style="margin-bottom:5px;">🧺 Prepared Ingredients — Drag onto the Plate Above</div>
           <div class="plating-dock-items">
             ${basketDockHTML}
           </div>
         </div>
 
-        <button type="button" id="btn-serve-dish" class="start-ticket-btn" style="margin-top:10px;" ${allPlated ? "" : "disabled"}>
+        <button type="button" id="btn-serve-dish" class="start-ticket-btn" style="margin-top:8px;" ${allPlated ? "" : "disabled"}>
           ${allPlated ? `🛎️ Serve ${recipe.name} (${matchPct}% Match)` : `Place All ${recipe.ingredients.length} Ingredients on Plate to Serve`}
         </button>
       `;
@@ -3929,6 +4609,10 @@
             showToast("Gather this ingredient from the Fridge & Pantry first!");
             return true;
           }
+          if (inBasket.burnt) {
+            showToast("💀 Cannot plate burnt food! Discard it at the Stove and grab fresh ingredients.");
+            return true;
+          }
           if (inBasket.needsWash && !inBasket.washed) {
             inBasket.washed = true;
             deductSafety(
@@ -3953,6 +4637,7 @@
           state.platedItems.push(inBasket);
         }
 
+        SoundFX.plateDrop();
         state.platedCoords[ingId] = { x: pctX, y: pctY };
         renderPlatingMinigame();
         return true;
@@ -4006,6 +4691,16 @@
       const serveBtn = document.getElementById("btn-serve-dish");
       if (serveBtn && allPlated) {
         serveBtn.addEventListener("click", () => {
+          SoundFX.serveBell();
+          if (state.hasOvenMitts) {
+            deductSafety(
+              5,
+              "Forgot to take Oven Mitts OFF after cooking!"
+            );
+            state.hasOvenMitts = false;
+            updateHUD();
+          }
+
           const presentationScore = computePlatingMatchScore(recipe);
           let presentationNotice = "";
           if (presentationScore < 70) {
@@ -4041,8 +4736,8 @@
           stationModalBody.innerHTML = `
             <div class="scorecard-box">
               <div class="scorecard-icons">${recipe.ingredients.map((i) => i.icon).join(" ")}</div>
-              <h3 style="font-size:1.3rem; margin-bottom:4px;">${recipe.name} Served!</h3>
-              <p style="color:#475569; font-size:0.92rem; margin-bottom:12px;">
+              <h3 style="font-size:1.25rem; margin-bottom:4px;">${recipe.name} Served!</h3>
+              <p style="color:#475569; font-size:0.88rem; margin-bottom:10px;">
                 Shift Progress: <strong>${state.completedOrders} / ${state.totalShiftOrders} Orders Completed</strong>
               </p>
 
@@ -4065,7 +4760,7 @@
               ${presentationNotice}
               ${overtimeNotice}
 
-              <button type="button" id="btn-next-ticket" class="start-ticket-btn" style="margin-top:14px;">
+              <button type="button" id="btn-next-ticket" class="start-ticket-btn" style="margin-top:12px;">
                 ${
                   shiftComplete
                     ? "🔄 Start a New 5-Order Shift"
@@ -4107,12 +4802,12 @@
 
       if (state.activeModal === "prep_table") {
         const ps = state.prepState;
-        ps.knifeX += ps.knifeDir * 44 * dt;
-        if (ps.knifeX >= 72) {
-          ps.knifeX = 72;
+        ps.knifeX += ps.knifeDir * 24 * dt;
+        if (ps.knifeX >= 68) {
+          ps.knifeX = 68;
           ps.knifeDir = -1;
-        } else if (ps.knifeX <= 30) {
-          ps.knifeX = 30;
+        } else if (ps.knifeX <= 36) {
+          ps.knifeX = 36;
           ps.knifeDir = 1;
         }
         const knifeEl = document.getElementById("gliding-knife");
@@ -4122,37 +4817,61 @@
       }
 
       const stove = state.stoveState;
-      let anyBurnerChanged = false;
+      let fireJustStarted = false;
+      let progressUpdated = false;
+      let anyBurnerOn = false;
+      let anyFoodSizzling = false;
+
       stove.burners.forEach((burner) => {
+        if (burner.on) {
+          anyBurnerOn = true;
+        }
         if (!burner.on || !burner.itemUid) return;
         const item = state.basket.find((i) => i.uid === burner.itemUid);
-        if (!item || item.cooked) return;
+        if (!item) return;
+
+        anyFoodSizzling = true;
+        if (item.cooked || item.burnt) return;
 
         const prevPct = Math.floor(item.cookProgress);
-        const rate = 100 / (item.cookTime || 5);
+        const rate = 72 / (item.cookTime || 10);
         item.cookProgress = Math.min(100, item.cookProgress + rate * dt);
 
-        if (item.cookProgress >= 100) {
-          item.cooked = true;
-          burner.on = false;
-          burner.itemUid = null;
-          burner.cookware = null;
-          anyBurnerChanged = true;
+        if (item.cookProgress >= 72 && item.cookProgress <= 88 && !item.greenChimed) {
+          item.greenChimed = true;
+          SoundFX.greenReady();
+        }
 
-          if (item.cookMode === "boil" && !item.stirred) {
-            deductSafety(8, `${item.name} stuck to the bottom — stir pots with the Wooden Spoon!`);
-          } else if (item.cookMode !== "boil" && !item.flipped) {
-            deductSafety(8, `${item.name} cooked unevenly — flip seared items with the Spatula!`);
-          } else {
-            showToast(`✅ ${item.name} cooked to safe temperature on ${burner.label}!`);
-          }
+        if (item.cookProgress > 88 && !item.burnt) {
+          item.burnt = true;
+          burner.onFire = true;
+          state.stoveOnFire = true;
+          fireJustStarted = true;
+          SoundFX.alarm();
+          deductSafety(
+            SAFETY_RULES.BURNED_FOOD_PENALTY,
+            `${item.name} burned in the red zone and caught fire! Grab the Fire Extinguisher at the Safety Station!`
+          );
         } else if (Math.floor(item.cookProgress) !== prevPct) {
-          anyBurnerChanged = true;
+          progressUpdated = true;
         }
       });
 
-      if (anyBurnerChanged && state.activeModal === "stove") {
-        renderStoveMinigame();
+      // Keep continuous stove audio synced across all modals and main kitchen view
+      if (anyFoodSizzling) {
+        SoundFX.setStoveLoop("sizzle");
+      } else if (anyBurnerOn) {
+        SoundFX.setStoveLoop("burner");
+      } else {
+        SoundFX.setStoveLoop("off");
+      }
+
+      if (state.activeModal === "stove") {
+        if (fireJustStarted) {
+          renderStoveMinigame();
+        } else if (progressUpdated) {
+          syncStoveLiveBars();
+        }
       }
 
       if (!recipePickerOverlay.classList.contains("hidden") || state.activeModal) {
@@ -4485,6 +5204,13 @@
       drawRoundRect(844, 182, 70, 64, 5, "#334155", "#0f172a", 2);
       drawRoundRect(774, 198, 54, 32, 3, "#1e293b", "#64748b", 1.5);
       drawRoundRect(854, 198, 50, 32, 3, "#1e293b", "#64748b", 1.5);
+
+      if (state.stoveOnFire || state.stoveState.burners.some((b) => b.onFire)) {
+        ctx.font = "36px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("🔥", 836, 136);
+      }
+
       drawStationBadge("Stove & Oven", 842, 68, nearId === "stove");
 
       // 5. SAFETY STATION
@@ -4647,7 +5373,16 @@
       requestAnimationFrame(gameLoop);
     }
 
-    const openOrderBoard = () => {
+    const toggleOrderTicket = () => {
+      if (!recipePickerOverlay.classList.contains("hidden")) {
+        if (state.activeRecipe) {
+          recipePickerOverlay.classList.add("hidden");
+        } else {
+          showToast("Start your order ticket to enter the kitchen!");
+        }
+        return;
+      }
+
       closeStationModal();
       if (!state.currentTicket) {
         generateSingleRandomTicket();
@@ -4656,9 +5391,25 @@
       recipePickerOverlay.classList.remove("hidden");
     };
 
-    changeRecipeBtn.addEventListener("click", openOrderBoard);
-    if (activeTicketPill) {
-      activeTicketPill.addEventListener("click", openOrderBoard);
+    if (soundToggleBtn) {
+      soundToggleBtn.addEventListener("click", () => {
+        const isMuted = SoundFX.toggleMute();
+        soundToggleBtn.textContent = isMuted ? "🔇" : "🔊";
+        soundToggleBtn.classList.toggle("muted", isMuted);
+        showToast(isMuted ? "🔇 Sound effects muted" : "🔊 Sound effects enabled");
+      });
+    }
+
+    if (openTicketBtn) {
+      openTicketBtn.addEventListener("click", toggleOrderTicket);
+    }
+
+    if (closeTicketBtn) {
+      closeTicketBtn.addEventListener("click", () => {
+        if (state.activeRecipe) {
+          recipePickerOverlay.classList.add("hidden");
+        }
+      });
     }
 
     closeStationBtn.addEventListener("click", closeStationModal);
@@ -4670,8 +5421,12 @@
           e.preventDefault();
           openStationModal(state.nearbyStation);
         }
-      } else if (e.code === "Escape" && state.activeModal) {
-        closeStationModal();
+      } else if (e.code === "Escape") {
+        if (state.activeModal) {
+          closeStationModal();
+        } else if (!recipePickerOverlay.classList.contains("hidden") && state.activeRecipe) {
+          recipePickerOverlay.classList.add("hidden");
+        }
       }
     });
 
@@ -4730,7 +5485,6 @@
       }
     });
 
-    // Boot immediately
     generateSingleRandomTicket();
     renderRecipePicker();
     updateHUD();
